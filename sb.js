@@ -61,7 +61,9 @@ export async function session() {
 }
 export async function setSessionFromUrl(hash) {
   // password-recovery links come back as #access_token=...&refresh_token=...&type=recovery
-  const p = new URLSearchParams(String(hash || '').replace(/^#/, ''));
+  // the link may come back as #access_token=… or #reset#access_token=… (anything before the tokens is dropped)
+  const h = String(hash || ''); const at = h.indexOf('access_token=');
+  const p = new URLSearchParams(at >= 0 ? h.slice(at) : h.replace(/^#/, ''));
   if (!p.get('access_token')) return null;
   const user = await call('/auth/v1/user', { token: p.get('access_token') });
   const s = { access_token: p.get('access_token'), refresh_token: p.get('refresh_token'), expires_at: Date.now() + (+p.get('expires_in') || 3600) * 1000, user: { id: user.id, email: user.email } };

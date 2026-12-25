@@ -263,7 +263,7 @@ function view() {
   if (S.mode === 'reset') {
     el.innerHTML = `<h2>رمز جدید</h2><p class="sub">رمز تازه‌ات را بنویس.</p>${msgs()}
       <form id="fm"><div class="f"><label for="p1">رمز جدید</label><input id="p1" type="password" class="ltr" autocomplete="new-password" required minlength="8"></div>
-      <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز</button></form>`;
+      <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز</button></form>${S.me ? '<button class="lnk" data-m="login">انصراف</button>' : ''}`;
     return;
   }
   if (!S.me) {
@@ -298,7 +298,7 @@ function view() {
     ${msgs()}
     ${r ? `<div class="dl"><b>نسخه‌ی ${fa(r.version)}</b>${r.size_bytes ? ` <span class="who">· ${fa(Math.round(r.size_bytes / 1024))} KB</span>` : ''}${(r.notes || []).length ? `<ul>${r.notes.slice(0, 5).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
       <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود فایل نصب</button>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
-    <div class="row" style="margin-top:10px"><a class="btn" href="#install">راهنمای نصب</a><button class="btn" data-x="out">خروج</button></div>`;
+    <div class="row" style="margin-top:10px"><a class="btn" href="#install">راهنمای نصب</a><button class="btn" data-x="pw">تغییر رمز</button><button class="btn" data-x="out">خروج</button></div>`;
 }
 const msgs = () => (S.err ? `<div class="msg err">${esc(S.err)}</div>` : '') + (S.ok ? `<div class="msg ok">${esc(S.ok)}</div>` : '');
 
@@ -316,6 +316,7 @@ $('#acct').addEventListener('click', async (e) => {
   const x = e.target.closest('[data-x]'); if (!x) return;
   S.err = S.ok = '';
   if (x.dataset.x === 'out') { await sb.signOut(); S.mode = 'login'; return load(); }
+  if (x.dataset.x === 'pw') { S.mode = 'reset'; return view(); }
   if (x.dataset.x === 're') { await load(); if (S.me && S.me.status === 'pending') { S.ok = 'هنوز تأیید نشده؛ کمی بعد دوباره سر بزن.'; view(); } return; }
   if (x.dataset.x === 'dl') {
     S.busy = true; view();
@@ -428,11 +429,12 @@ $('#admin').addEventListener('submit', async (e) => {
 
 // links from emails (confirm sign-up, reset password) come back with tokens in the hash
 (async () => {
-  if (/access_token=/.test(location.hash)) {
+  const H = location.hash;
+  if (/access_token=/.test(H)) {
     try {
-      const r = await sb.setSessionFromUrl(location.hash);
+      const r = await sb.setSessionFromUrl(H);
       history.replaceState(null, '', location.pathname);
-      if (r && r.type === 'recovery') { S.mode = 'reset'; return view(); }
+      if ((r && r.type === 'recovery') || /type=recovery/.test(H) || /#reset/.test(H)) { S.mode = 'reset'; await load(); S.mode = 'reset'; return view(); }
       S.ok = 'ایمیلت تأیید شد.';
     } catch (e) { S.err = 'لینک منقضی شده؛ دوباره امتحان کن.'; }
   } else if (/error_description=/.test(location.hash)) {
