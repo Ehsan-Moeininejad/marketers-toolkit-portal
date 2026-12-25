@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketer's Toolkit · ورود و دریافت</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:800;src:url(fonts/vazirmatn-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+200C-200F,U+FB50-FDFF,U+FE70-FEFF;font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/vazirmatn-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/vazirmatn-latin-700-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Vazirmatn;font-weight:800;src:url(fonts/vazirmatn-latin-800-normal.woff2) format('woff2');font-display:swap}
+:root{--bg:#fff;--soft:#f6f7f9;--line:#e4e7ec;--ink:#101828;--ink2:#475467;--ink3:#98a2b3;--acc:#e11d48;--acc2:#be123c;--accs:#fff1f3;--ok:#067647;--oks:#ecfdf3;--warn:#b54708;--warns:#fffaeb;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0c111d;--soft:#161b26;--line:#262b36;--ink:#f5f5f6;--ink2:#cecfd2;--ink3:#85888e;--acc:#f43f5e;--acc2:#fb7185;--accs:#2a1219;--ok:#47cd89;--oks:#0b2a1c;--warn:#fdb022;--warns:#2d2009;color-scheme:dark}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:var(--acc)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#e11d48,#7c1d6f);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.nav b{font-size:16px}
+.nav .sp{flex:1}
+.nav a.l{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;border-radius:8px}
+.nav a.l:hover{background:var(--soft);color:var(--ink)}
+@media(max-width:640px){.nav a.l{display:none}}
+</style>
+<header class="nav"><div class="wrap"><div class="logo">MT</div><b>Marketer's Toolkit</b><span class="sp"></span>
+  <a class="l" href="#install">نصب</a><a class="l" href="#tools">ابزارها</a><a class="l" href="#faq">سؤال‌ها</a></div></header>
+
+<style>
+.hero{background:var(--ink);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
+.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15;margin:0 0 14px;font-weight:800}
+.hero p.lead{font-size:18px;color:#cbd5e1;margin:0 0 24px;max-width:560px}
+.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:600px}
+.steps3 div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
+.steps3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);font-weight:800;font-size:13px;margin-bottom:6px}
+.steps3 b{display:block;font-size:15px}
+.steps3 span{font-size:13px;color:#cbd5e1;line-height:1.6;display:block}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.card h2{margin:0 0 4px;font-size:21px}
+.card .sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg button{all:unset;text-align:center;padding:9px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
+.seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.seg button:focus-visible{outline:2px solid var(--acc)}
+label{display:block;font-size:13px;font-weight:700;margin:0 0 5px;color:var(--ink2)}
+.f{margin-bottom:12px}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.pri:hover{background:var(--acc2)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{border-radius:11px;padding:10px 12px;font-size:14px;margin:0 0 12px}
+.msg.err{background:var(--accs);color:var(--acc2)}
+.msg.ok{background:var(--oks);color:var(--ok)}
+.msg.warn{background:var(--warns);color:var(--warn)}
+.lnk{all:unset;cursor:pointer;color:var(--acc);font-size:13px;font-weight:700;display:block;text-align:center;margin-top:12px}
+.st{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.st .ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:none;font-size:22px}
+.st .ic.p{background:var(--warns);color:var(--warn)}.st .ic.a{background:var(--oks);color:var(--ok)}.st .ic.r{background:var(--accs);color:var(--acc)}
+.who{font-size:13px;color:var(--ink3)}
+.dl{background:var(--soft);border-radius:14px;padding:14px;margin:12px 0}
+.dl b{font-size:15px}.dl ul{margin:6px 0 0;padding-inline-start:18px;font-size:13px;color:var(--ink2)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+</style>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>همه‌ی ابزارهای اجرایی مارکتینگ، کنار پنل‌هایی که هر روز با آن‌ها کار می‌کنی</h1>
+    <p class="lead">وچر، اکشن eCRM، سگمنت، متن کانال، نیمینگ و UTM و لینک‌ساز؛ در یک ویجت کروم که با چت کار می‌کند و روی لاگین خودت در پنل‌ها اجرا می‌شود.</p>
+    <div class="steps3">
+      <div><i>۱</i><b>ثبت‌نام</b><span>با ایمیل دیجی‌کالا یا جیمیل</span></div>
+      <div><i>۲</i><b>تأیید ادمین</b><span>بعد از تأیید، فایل نصب باز می‌شود</span></div>
+      <div><i>۳</i><b>نصب با Claude</b><span>فایل را به Claude بده تا نصب کند</span></div>
+    </div>
+  </div>
+  <div class="card" id="acct" aria-live="polite"><p class="sub">در حال بارگذاری…</p></div>
+</div></section>
+
+<style>
+section.b{padding:56px 0;border-bottom:1px solid var(--line)}
+section.b h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
+section.b p.intro{color:var(--ink2);margin:0 0 26px;max-width:720px}
+.ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.ways{grid-template-columns:minmax(0,1fr)}}
+.way{border:1px solid var(--line);border-radius:18px;padding:22px}
+.way h3{margin:0 0 4px;font-size:19px}
+.way .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--accs);color:var(--acc);margin-bottom:8px}
+ol.g{list-style:none;counter-reset:s;margin:14px 0 0;padding:0}
+ol.g li{counter-increment:s;position:relative;padding:0 42px 14px 0}
+ol.g li::before{content:counter(s);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:800;font-size:13px}
+ol.g b{display:block}
+ol.g span{color:var(--ink2);font-size:15px}
+kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--soft);direction:ltr;display:inline-block}
+.say{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:700}
+.say span{flex:1}
+.say button{all:unset;cursor:pointer;font-size:13px;color:var(--acc);font-weight:800;padding:4px 8px;border-radius:8px}
+.say button:focus-visible{outline:2px solid var(--acc)}
+.open3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+@media(max-width:760px){.open3{grid-template-columns:minmax(0,1fr)}}
+.open3 div{background:var(--soft);border-radius:14px;padding:16px}
+.open3 b{display:block;margin-bottom:4px}
+.open3 span{color:var(--ink2);font-size:14px}
+</style>
+<section class="b" id="install"><div class="wrap">
+  <h2>نصب و باز کردن</h2>
+  <p class="intro">بعد از تأیید، فایل zip آخرین نسخه را از کادر بالا دانلود کن. نصب یک بار انجام می‌شود و آپدیت‌ها خودشان اعلام می‌شوند.</p>
+  <div class="ways">
+    <div class="way"><span class="tag">پیشنهادی</span><h3>نصب با Claude</h3>
+      <ol class="g">
+        <li><b>اسکیل نصب را اضافه کن</b><span>فایل <a href="marketers-toolkit.skill" download>marketers-toolkit.skill</a> را دانلود کن و در Claude به Skills اضافه کن (یک بار).</span></li>
+        <li><b>به Claude بگو</b><div class="say"><span>تولکیت رو نصب کن</span><button data-copy="تولکیت رو نصب کن">کپی</button></div><span>Claude فایل zip دانلودشده را پیدا می‌کند، در پوشه‌ی Documents باز می‌کند و قدم آخر را نشانت می‌دهد.</span></li>
+        <li><b>یک کلیک در کروم</b><span>در صفحه‌ی <span class="ltr">chrome://extensions</span> «Developer mode» را روشن کن و «Load unpacked» را بزن و پوشه‌ی <b>MarketersToolkit</b> را انتخاب کن. این کار را فقط کروم اجازه می‌دهد خودت انجام دهی.</span></li>
+      </ol></div>
+    <div class="way"><h3>نصب دستی</h3>
+      <ol class="g">
+        <li><b>دانلود</b><span>فایل zip را از کادر بالا بگیر و باز (Extract) کن.</span></li>
+        <li><b>صفحه‌ی افزونه‌ها</b><span>در کروم برو به <span class="ltr">chrome://extensions</span> و «Developer mode» را بالای صفحه روشن کن.</span></li>
+        <li><b>Load unpacked</b><span>پوشه‌ی بازشده را انتخاب کن. آیکون Toolkit را از نماد پازل کنار آدرس‌بار سنجاق کن.</span></li>
+        <li><b>ورود</b><span>با همین ایمیل و رمز در افزونه وارد شو.</span></li>
+      </ol></div>
+  </div>
+  <div class="open3">
+    <div><b>کلید میانبر</b><span>روی هر صفحه <kbd>Ctrl + Shift + K</kbd> (در مک <kbd>⌘ + Shift + K</kbd>) ویجت شناور را باز و بسته می‌کند.</span></div>
+    <div><b>با یک جمله به Claude</b><div class="say"><span>تولکیت رو بیار بالا</span><button data-copy="تولکیت رو بیار بالا">کپی</button></div></div>
+    <div><b>ساید‌پنل</b><span>کلیک روی آیکون Toolkit در نوار کروم، ابزار را کنار صفحه باز می‌کند.</span></div>
+  </div>
+</div></section>
+
+
+<style>
+#admin{display:none;background:var(--soft)}
+#admin.on{display:block}
+.adm-tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
+.adm-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line)}
+.adm-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.adm-tabs button:focus-visible{outline:2px solid var(--acc)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.mrow .who2 b{font-size:15px}.mrow .meta{font-size:13px;color:var(--ink3)}
+.mrow .acts{display:flex;gap:6px;flex-wrap:wrap}
+.mrow .btn{min-height:38px;padding:0 14px;font-size:13.5px}
+.cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;margin-inline-start:4px}
+.pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.pub .full{grid-column:1/-1}
+@media(max-width:640px){.pub{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr)}}
+textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);min-height:84px}
+</style>
+<section class="b" id="admin"><div class="wrap">
+  <h2>پنل ادمین</h2>
+  <p class="intro">تأیید یا قطع دسترسی همکارها، انتشار نسخه‌ی جدید و درخواست‌ها. همین پنل داخل افزونه هم هست.</p>
+  <div class="adm-tabs" role="tablist" id="admtabs"></div>
+  <div id="admbody"></div>
+</div></section>
+
+<style>
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}}
+.tool{border:1px solid var(--line);border-radius:16px;padding:16px}
+.tool b{font-size:16px}
+.tool p{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.7}
+.pill{font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:999px;margin-inline-start:6px;vertical-align:2px}
+.pill.on{background:var(--oks);color:var(--ok)}.pill.beta{background:var(--warns);color:var(--warn)}.pill.soon{background:var(--soft);color:var(--ink3)}
+.tool.soon{background:var(--soft);border-color:transparent}
+</style>
+<section class="b" id="tools"><div class="wrap">
+  <h2>ابزارها</h2>
+  <p class="intro">ابزارهای فعال همین حالا کار می‌کنند؛ «به‌زودی»ها در نسخه‌های بعدی اضافه می‌شوند. ایده یا نیاز تازه را از داخل خود ابزار ثبت کن.</p>
+  <div class="tools" id="toolgrid"></div>
+</div></section>
+
+<style>
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{font-weight:800;cursor:pointer;font-size:16px}
+.faq p{color:var(--ink2);margin:8px 0 0}
+footer{padding:28px 0 40px;color:var(--ink3);font-size:13px}
+</style>
+<section class="b" id="faq"><div class="wrap faq">
+  <h2>سؤال‌ها</h2>
+  <details><summary>چه ایمیلی برای ثبت‌نام بزنم؟</summary><p>ایمیل سازمانی دیجی‌کالا بهتر است تا ادمین زودتر بشناسد؛ جیمیل هم قبول است.</p></details>
+  <details><summary>چقدر طول می‌کشد تأیید شوم؟</summary><p>ادمین ابزار درخواست‌ها را دستی تأیید می‌کند. بعد از تأیید همین صفحه یا افزونه را دوباره باز کن.</p></details>
+  <details><summary>اطلاعات من کجا ذخیره می‌شود؟</summary><p>فقط نام، تیم و ایمیل برای مدیریت دسترسی ثبت می‌شود. گفتگوها و تنظیماتت فقط در مرورگر خودت می‌ماند. رمز پنل‌ها، کد تأیید و توکن هیچ‌وقت ذخیره نمی‌شود.</p></details>
+  <details><summary>نسخه‌ی جدید آمد؛ چه کنم؟</summary><p>روی آیکون افزونه «new» می‌آید. داخل ابزار «دانلود» را بزن و zip را به Claude بده و بگو «تولکیت رو آپدیت کن». گفتگوها و تنظیماتت می‌ماند.</p></details>
+  <details><summary>رمزم را فراموش کرده‌ام</summary><p>در کادر ورود «رمزت را فراموش کرده‌ای؟» را بزن؛ لینک تعیین رمز جدید به ایمیلت می‌رود و به همین صفحه برمی‌گرداند.</p></details>
+  <details><summary>چرا Claude نمی‌تواند Load unpacked را خودش بزند؟</summary><p>کروم صفحه‌ی افزونه‌ها را برای امنیت فقط در اختیار خود کاربر می‌گذارد. این یک کلیک فقط بار اول لازم است.</p></details>
+</div></section>
+<footer><div class="wrap">Marketer's Toolkit · ابزار داخلی تیم مارکتینگ دیجی‌کالا</div></footer>
+
+<script type="module">
+import * as sb from './sb.js';
+{
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fa = (s) => String(s).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+const TEAMS = ['ECRM', 'Engagement', 'Ads', 'Affiliate', 'Social', 'Partnership', 'Growth', 'SalesMarketing', 'Other'];
+const S = { mode: 'login', me: null, rel: null, busy: false, err: '', ok: '', email: '', name: '', team: 'ECRM' };
+
+const TOOLS = [
+  ['ساخت وچر', 'وچر پرومو، سریال یا پرنت جرنی با نیمینگ استاندارد، چک کامل و فایل کدها', 'on'],
+  ['طراحی اکشن eCRM', 'وان‌تایم، جرنی، ریکرینگ و ریلی؛ ساختار، نام نودها، UTM، متن و چک‌لیست', 'beta'],
+  ['سگمنت‌ساز', 'شرط‌های سگمنت اینترک از دستورالعمل‌های تأییدشده', 'beta'],
+  ['متن کانال', 'پیامک، پوش، وب‌پوش، اینباکس و این‌اپ با شمارش پارت و ورینت A/B/C', 'on'],
+  ['نیمینگ و UTM', 'Action Name، عنوان وچر، UTM و تگ طبق استاندارد تیم', 'on'],
+  ['لینک‌ساز', 'لینک استاندارد دیجی‌کالا با UTM درست', 'on'],
+  ['ساخت PLP در DKMS', 'صفحه‌ی لیست محصول از اکسل یا فیلتر', 'soon'],
+  ['داینامیک لندینگ', 'لندینگ استودیو با ویجت، وچر و تصویر', 'soon'],
+  ['گردونه شانس', 'Lucky Draw با بخش‌ها، احتمال، موجودی و وچر', 'soon'],
+  ['دستیار ساخت میشن', 'میشن‌های دیجی‌کوین، استریک و کوئست', 'soon'],
+  ['QC روزانه‌ی eCRM', 'کنترل کیفی اکشن‌ها، دلیوری، CTR و CPO', 'soon'],
+  ['تحلیلگر بیزنس', 'تارگت و ران‌ریت، اکتیو کاستومر و اقدام امروز', 'soon'],
+];
+const PL = { on: 'فعال', beta: 'بتا', soon: 'به‌زودی' };
+$('#toolgrid').innerHTML = TOOLS.map(([t, d, s]) => `<div class="tool ${s}"><b>${t}</b><span class="pill ${s}">${PL[s]}</span><p>${d}</p></div>`).join('');
+
+document.addEventListener('click', async (e) => {
+  const c = e.target.closest('[data-copy]');
+  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'کپی شد'; setTimeout(() => (c.textContent = 'کپی'), 1400); } catch (x) {} }
+});
+
+function view() {
+  const el = $('#acct');
+  if (S.mode === 'reset') {
+    el.innerHTML = `<h2>رمز جدید</h2><p class="sub">رمز تازه‌ات را بنویس.</p>${msgs()}
+      <form id="fm"><div class="f"><label for="p1">رمز جدید</label><input id="p1" type="password" class="ltr" autocomplete="new-password" required minlength="8"></div>
+      <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز</button></form>`;
+    return;
+  }
+  if (!S.me) {
+    const up = S.mode === 'signup', fg = S.mode === 'forgot';
+    el.innerHTML = `<h2>${fg ? 'بازیابی رمز' : up ? 'ثبت‌نام' : 'ورود'}</h2><p class="sub">${fg ? 'لینک تعیین رمز جدید به ایمیلت می‌رود.' : up ? 'بعد از ثبت‌نام، ادمین ابزار درخواستت را تأیید می‌کند.' : 'با ایمیل و رمزی که ثبت‌نام کرده‌ای.'}</p>
+      ${fg ? '' : `<div class="seg" role="tablist"><button data-m="login" aria-pressed="${!up}">ورود</button><button data-m="signup" aria-pressed="${up}">ثبت‌نام</button></div>`}
+      ${msgs()}
+      <form id="fm" novalidate>
+        ${up ? `<div class="f"><label for="nm">نام و نام خانوادگی</label><input id="nm" autocomplete="name" value="${esc(S.name)}" placeholder="مثلاً سارا رضایی"></div>
+        <div class="f"><label for="tm">تیم</label><select id="tm">${TEAMS.map((t) => `<option ${S.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>` : ''}
+        <div class="f"><label for="em">ایمیل</label><input id="em" type="email" class="ltr" autocomplete="email" value="${esc(S.email)}" placeholder="name@digikala.com"></div>
+        ${fg ? '' : `<div class="f"><label for="pw">رمز</label><input id="pw" type="password" class="ltr" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'دست‌کم ۸ کاراکتر' : ''}"></div>`}
+        <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${fg ? 'ارسال لینک' : up ? 'ثبت‌نام و درخواست دسترسی' : 'ورود'}</button>
+      </form>
+      <button class="lnk" data-m="${fg ? 'login' : 'forgot'}">${fg ? 'بازگشت به ورود' : 'رمزت را فراموش کرده‌ای؟'}</button>`;
+    return;
+  }
+  const m = S.me;
+  if (m.status === 'pending') {
+    el.innerHTML = `<div class="st"><div class="ic p">⏳</div><div><h2>در انتظار تأیید</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+      <p class="sub">درخواستت ثبت شد. به‌محض تأیید ادمین، فایل نصب همین‌جا باز می‌شود.</p>${msgs()}
+      <div class="row"><button class="btn pri" data-x="re">بررسی دوباره</button><button class="btn" data-x="out">خروج</button></div>`;
+    return;
+  }
+  if (m.status === 'revoked') {
+    el.innerHTML = `<div class="st"><div class="ic r">🔒</div><div><h2>دسترسی بسته است</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+      <p class="sub">اگر فکر می‌کنی اشتباه شده، به ادمین ابزار پیام بده.</p><button class="btn" data-x="out">خروج</button>`;
+    return;
+  }
+  const r = S.rel;
+  el.innerHTML = `<div class="st"><div class="ic a">✓</div><div><h2>${m.name ? 'سلام ' + esc(m.name) : 'دسترسی فعال است'}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+    ${msgs()}
+    ${r ? `<div class="dl"><b>نسخه‌ی ${fa(r.version)}</b>${r.size_bytes ? ` <span class="who">· ${fa(Math.round(r.size_bytes / 1024))} KB</span>` : ''}${(r.notes || []).length ? `<ul>${r.notes.slice(0, 5).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
+      <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود فایل نصب</button>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
+    <div class="row" style="margin-top:10px"><a class="btn" href="#install">راهنمای نصب</a><button class="btn" data-x="out">خروج</button></div>`;
+}
+const msgs = () => (S.err ? `<div class="msg err">${esc(S.err)}</div>` : '') + (S.ok ? `<div class="msg ok">${esc(S.ok)}</div>` : '');
+
+async function load() {
+  S.me = null; S.rel = null;
+  try { S.me = await sb.me(); } catch (e) { S.me = null; }
+  if (S.me && S.me.status === 'approved') { try { S.rel = await sb.latestRelease(); } catch (e) {} }
+  view();
+  adminLoad();
+}
+
+$('#acct').addEventListener('click', async (e) => {
+  const m = e.target.closest('[data-m]'); if (m) { S.mode = m.dataset.m; S.err = S.ok = ''; return view(); }
+  const x = e.target.closest('[data-x]'); if (!x) return;
+  S.err = S.ok = '';
+  if (x.dataset.x === 'out') { await sb.signOut(); S.mode = 'login'; return load(); }
+  if (x.dataset.x === 're') { await load(); if (S.me && S.me.status === 'pending') { S.ok = 'هنوز تأیید نشده؛ کمی بعد دوباره سر بزن.'; view(); } return; }
+  if (x.dataset.x === 'dl') {
+    S.busy = true; view();
+    try { location.href = await sb.signedUrl('releases', S.rel.file_path, 900); S.ok = 'دانلود شروع شد. حالا به Claude بگو «تولکیت رو نصب کن».'; }
+    catch (err) { S.err = 'دانلود نشد: ' + err.message; }
+    S.busy = false; view();
+  }
+});
+$('#acct').addEventListener('input', (e) => { if (e.target.id === 'em') S.email = e.target.value; if (e.target.id === 'nm') S.name = e.target.value; });
+$('#acct').addEventListener('change', (e) => { if (e.target.id === 'tm') S.team = e.target.value; });
+$('#acct').addEventListener('submit', async (e) => {
+  e.preventDefault(); if (S.busy) return;
+  S.err = S.ok = '';
+  const pw = ($('#pw') || $('#p1') || {}).value || '';
+  if (S.mode === 'reset') {
+    if (pw.length < 8) { S.err = 'رمز دست‌کم ۸ کاراکتر باشد.'; return view(); }
+    S.busy = true; view();
+    try { await sb.updatePassword(pw); S.mode = 'login'; S.busy = false; await load(); S.ok = 'رمز عوض شد.'; return view(); } catch (err) { S.err = err.message; }
+    S.busy = false; return view();
+  }
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(S.email.trim())) { S.err = 'ایمیل را درست بنویس.'; return view(); }
+  if (S.mode === 'signup' && S.name.trim().length < 3) { S.err = 'نامت را بنویس.'; return view(); }
+  if (S.mode !== 'forgot' && pw.length < (S.mode === 'signup' ? 8 : 1)) { S.err = S.mode === 'signup' ? 'رمز دست‌کم ۸ کاراکتر باشد.' : 'رمز را بنویس.'; return view(); }
+  S.busy = true; view();
+  try {
+    if (S.mode === 'forgot') { await sb.resetPassword(S.email, location.origin + location.pathname); S.ok = 'اگر این ایمیل ثبت شده باشد، لینک برایش رفت.'; }
+    else if (S.mode === 'signup') {
+      const ss = await sb.signUp(S.email, pw, { name: S.name.trim(), team: S.team });
+      if (!ss) { S.mode = 'login'; S.ok = 'ثبت شد. لینک تأیید به ایمیلت رفت؛ رویش بزن تا درخواستت برای ادمین برود.'; }
+      else { S.busy = false; return load(); }
+    } else { await sb.signIn(S.email, pw); S.busy = false; return load(); }
+  } catch (err) { S.err = err.message; }
+  S.busy = false; view();
+});
+
+
+// ---------- admin ----------
+const A = { tab: 'members', members: null, reqs: null, rels: null, filter: 'pending', file: null, version: '', notes: '' };
+const ago = (iso) => { if (!iso) return '—'; const d = (Date.now() - new Date(iso)) / 6e4; return d < 2 ? 'همین الان' : d < 60 ? fa(Math.round(d)) + ' دقیقه پیش' : d < 1440 ? fa(Math.round(d / 60)) + ' ساعت پیش' : fa(Math.round(d / 1440)) + ' روز پیش'; };
+const ST = { pending: 'در انتظار', approved: 'تأییدشده', revoked: 'قطع‌شده' };
+const RQ = { open: 'ثبت شده', planned: 'در برنامه', done: 'انجام شد', declined: 'رد شد' };
+async function adminLoad() {
+  const sec = $('#admin');
+  if (!(S.me && S.me.is_admin)) { sec.classList.remove('on'); return; }
+  sec.classList.add('on');
+  try {
+    A.members = await sb.select('profiles', 'select=*&order=created_at.desc');
+    A.reqs = await sb.select('requests', 'select=*&order=created_at.desc&limit=200');
+    A.rels = await sb.select('releases', 'select=*&order=created_at.desc&limit=20');
+  } catch (e) { A.err = e.message; }
+  adminView();
+}
+function adminView() {
+  const pend = (A.members || []).filter((m) => m.status === 'pending').length;
+  const openR = (A.reqs || []).filter((r) => r.status === 'open').length;
+  const t = (id, l, n) => `<button data-at="${id}" aria-pressed="${A.tab === id}">${l}${n ? `<span class="cnt">${fa(n)}</span>` : ''}</button>`;
+  $('#admtabs').innerHTML = t('members', 'اعضا', pend) + t('releases', 'انتشار نسخه') + t('requests', 'درخواست‌ها', openR);
+  let h = A.err ? `<div class="msg err">${esc(A.err)}</div>` : '';
+  if (A.tab === 'members') {
+    const f = (id, l) => `<button data-af="${id}" aria-pressed="${A.filter === id}">${l}</button>`;
+    h += `<div class="adm-tabs">${f('pending', 'در انتظار')}${f('approved', 'تأییدشده')}${f('revoked', 'قطع‌شده')}${f('all', 'همه')}</div>`;
+    const list = (A.members || []).filter((m) => A.filter === 'all' || m.status === A.filter);
+    h += list.length ? list.map((m) => `<div class="mrow"><div class="who2"><b>${esc(m.name || '—')}</b> <span class="pill ${m.status === 'approved' ? 'on' : m.status === 'pending' ? 'beta' : 'soon'}">${ST[m.status]}</span>${m.is_admin ? ' <span class="pill on">ادمین</span>' : ''}
+        <div class="meta"><span class="ltr">${esc(m.email)}</span> · ${esc(m.team || '')} · ثبت‌نام ${ago(m.created_at)} · آخرین استفاده ${ago(m.last_seen)}${m.version ? ' · نسخه‌ی ' + fa(m.version) : ''}</div></div>
+      <div class="acts">${m.status !== 'approved' ? `<button class="btn pri" data-mo="approve" data-id="${m.id}">تأیید</button>` : ''}
+        ${m.status !== 'revoked' && m.id !== S.me.id ? `<button class="btn" data-mo="revoke" data-id="${m.id}">${m.status === 'pending' ? 'رد' : 'قطع دسترسی'}</button>` : ''}
+        ${m.status === 'approved' && m.id !== S.me.id ? `<button class="btn" data-mo="${m.is_admin ? 'unadmin' : 'admin'}" data-id="${m.id}">${m.is_admin ? 'برداشتن ادمین' : 'ادمین کن'}</button>` : ''}</div></div>`).join('') : '<p class="intro">کسی در این فهرست نیست.</p>';
+  }
+  if (A.tab === 'releases') {
+    h += `<form class="pub" id="pubf"><div class="full"><label for="rf">فایل zip افزونه</label><input id="rf" type="file" accept=".zip,application/zip"></div>
+      <div><label for="rv">شماره‌ی نسخه</label><input id="rv" class="ltr" value="${esc(A.version)}" placeholder="0.2.1"></div>
+      <div class="full"><label for="rn">تغییرات (هر خط یکی)</label><textarea id="rn">${esc(A.notes)}</textarea></div>
+      <div class="full"><button class="btn pri" ${S.busy ? 'disabled' : ''}>انتشار برای همه</button></div></form>`;
+    h += (A.rels || []).map((r) => `<div class="mrow"><div class="who2"><b>نسخه‌ی ${fa(r.version)}</b><div class="meta">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}${(r.notes || []).length ? ' · ' + esc(r.notes.join('، ')) : ''}</div></div></div>`).join('') || '<p class="intro">هنوز نسخه‌ای منتشر نشده.</p>';
+  }
+  if (A.tab === 'requests') {
+    h += (A.reqs || []).map((r) => `<div class="mrow"><div class="who2"><b>${esc(r.title)}</b> <span class="pill ${r.kind === 'bug' ? 'soon' : 'beta'}">${{ tool: 'ابزار جدید', improve: 'بهبود', bug: 'باگ' }[r.kind]}</span>
+        <div class="meta"><span class="ltr">${esc(r.email || '')}</span> · ${ago(r.created_at)}${r.tool ? ' · ' + esc(r.tool) : ''}</div><details><summary class="meta">متن</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(r.body || '')}</p></details></div>
+      <div class="acts">${Object.entries(RQ).map(([v, l]) => `<button class="btn ${r.status === v ? 'pri' : ''}" data-rq="${v}" data-id="${r.id}">${l}</button>`).join('')}</div></div>`).join('') || '<p class="intro">درخواستی نیست.</p>';
+  }
+  $('#admbody').innerHTML = h;
+}
+$('#admin').addEventListener('click', async (e) => {
+  const t = e.target.closest('[data-at]'); if (t) { A.tab = t.dataset.at; return adminView(); }
+  const f = e.target.closest('[data-af]'); if (f) { A.filter = f.dataset.af; return adminView(); }
+  const m = e.target.closest('[data-mo]');
+  if (m) {
+    const patch = { approve: { status: 'approved', approved_at: new Date().toISOString(), approved_by: S.me.email }, revoke: { status: 'revoked' }, admin: { is_admin: true }, unadmin: { is_admin: false } }[m.dataset.mo];
+    m.disabled = true; try { await sb.update('profiles', 'id=eq.' + m.dataset.id, patch); A.err = ''; } catch (err) { A.err = err.message; }
+    return adminLoad();
+  }
+  const q = e.target.closest('[data-rq]');
+  if (q) { try { await sb.update('requests', 'id=eq.' + q.dataset.id, { status: q.dataset.rq }); } catch (err) { A.err = err.message; } return adminLoad(); }
+});
+$('#admin').addEventListener('change', (e) => { if (e.target.id === 'rf') { A.file = e.target.files[0] || null; const v = A.file && A.file.name.match(/(\d+\.\d+\.\d+)/); if (v && !A.version) { A.version = v[1]; $('#rv').value = v[1]; } } });
+$('#admin').addEventListener('input', (e) => { if (e.target.id === 'rv') A.version = e.target.value; if (e.target.id === 'rn') A.notes = e.target.value; });
+$('#admin').addEventListener('submit', async (e) => {
+  e.preventDefault(); A.err = '';
+  if (!A.file) { A.err = 'فایل zip را انتخاب کن.'; return adminView(); }
+  const v = A.version.trim(); if (!/^\d+\.\d+\.\d+$/.test(v)) { A.err = 'شماره‌ی نسخه مثل 0.2.1 باشد.'; return adminView(); }
+  S.busy = true; adminView();
+  try {
+    const path = `marketers-toolkit-${v}.zip`;
+    await sb.upload('releases', path, A.file);
+    await sb.insert('releases', { version: v, notes: A.notes.split('\n').map((x) => x.trim()).filter(Boolean), file_path: path, size_bytes: A.file.size, published_by: S.me.email });
+    A.file = null; A.version = ''; A.notes = '';
+  } catch (err) { A.err = 'انتشار نشد: ' + err.message; }
+  S.busy = false; await adminLoad(); load();
+});
+
+// links from emails (confirm sign-up, reset password) come back with tokens in the hash
+(async () => {
+  if (/access_token=/.test(location.hash)) {
+    try {
+      const r = await sb.setSessionFromUrl(location.hash);
+      history.replaceState(null, '', location.pathname);
+      if (r && r.type === 'recovery') { S.mode = 'reset'; return view(); }
+      S.ok = 'ایمیلت تأیید شد.';
+    } catch (e) { S.err = 'لینک منقضی شده؛ دوباره امتحان کن.'; }
+  } else if (/error_description=/.test(location.hash)) {
+    S.err = 'لینک منقضی شده یا قبلاً استفاده شده؛ دوباره وارد شو.'; history.replaceState(null, '', location.pathname);
+  }
+  load();
+})();
+}
+</script>
+</body>
+</html>
