@@ -78,6 +78,25 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-co
 .dl{background:var(--soft);border-radius:14px;padding:14px;margin:12px 0}
 .dl b{font-size:15px}.dl ul{margin:6px 0 0;padding-inline-start:18px;font-size:13px;color:var(--ink2)}
 .row{display:flex;gap:8px;flex-wrap:wrap}
+.ifl{position:relative}
+.ifl svg.ic{position:absolute;right:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--ink3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.ifl:focus-within svg.ic{stroke:var(--acc)}
+.ifl input,.ifl select{padding-right:42px}
+.ifl input.pw{padding-left:48px}
+.eye{all:unset;position:absolute;left:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;display:grid;place-items:center;border-radius:8px;cursor:pointer}
+.eye svg{width:18px;height:18px;stroke:var(--ink3);fill:none;stroke-width:1.8}
+.eye.on svg,.eye:hover svg{stroke:var(--acc)}
+.eye:focus-visible{outline:2px solid var(--acc)}
+.stp{list-style:none;display:flex;gap:6px;margin:0 0 16px;padding:0 0 14px;border-bottom:1px dashed var(--line)}
+.stp li{flex:1;display:flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--ink3)}
+.stp li i{font-style:normal;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:12px;flex:none}
+.stp li.on{color:var(--ink)}.stp li.on i{background:var(--acc);color:#fff}
+.stp li.done{color:var(--ok)}.stp li.done i{background:var(--oks);color:var(--ok)}
+.trust{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--ink3);margin:14px 0 0;line-height:1.8}
+.card{border:1px solid var(--line)}
+.card .logo2{display:none}
+.btn.pri{box-shadow:0 8px 18px -8px rgba(225,29,72,.7)}
+
 </style>
 <section class="hero"><div class="wrap">
   <div>
@@ -233,6 +252,12 @@ document.addEventListener('click', async (e) => {
   if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'کپی شد'; setTimeout(() => (c.textContent = 'کپی'), 1400); } catch (x) {} }
 });
 
+
+const SVG = { user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', team: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', lock: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>' };
+const ic = (n) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SVG[n]}</svg>`;
+const steps = (n) => `<ol class="stp">${[['ثبت‌نام', 1], ['تأیید ادمین', 2], ['دانلود و نصب', 3]].map(([l, k]) => `<li class="${k < n ? 'done' : k === n ? 'on' : ''}"><i>${k < n ? '✓' : fa(k)}</i>${l}</li>`).join('')}</ol>`;
+const trust = `<p class="trust"><span aria-hidden="true">🔒</span><span>رمزت فقط برای ورود به همین ابزار است. رمز پنل‌ها، کد و توکن هیچ‌وقت ذخیره نمی‌شود.</span></p>`;
+
 function view() {
   const el = $('#acct');
   if (S.mode === 'reset') {
@@ -243,23 +268,23 @@ function view() {
   }
   if (!S.me) {
     const up = S.mode === 'signup', fg = S.mode === 'forgot';
-    el.innerHTML = `<h2>${fg ? 'بازیابی رمز' : up ? 'ثبت‌نام' : 'ورود'}</h2><p class="sub">${fg ? 'لینک تعیین رمز جدید به ایمیلت می‌رود.' : up ? 'بعد از ثبت‌نام، ادمین ابزار درخواستت را تأیید می‌کند.' : 'با ایمیل و رمزی که ثبت‌نام کرده‌ای.'}</p>
+    el.innerHTML = `${up ? steps(1) : ''}<h2>${fg ? 'بازیابی رمز' : up ? 'ثبت‌نام' : 'ورود'}</h2><p class="sub">${fg ? 'لینک تعیین رمز جدید به ایمیلت می‌رود.' : up ? 'بعد از ثبت‌نام، ادمین ابزار درخواستت را تأیید می‌کند.' : 'با ایمیل و رمزی که ثبت‌نام کرده‌ای.'}</p>
       ${fg ? '' : `<div class="seg" role="tablist"><button data-m="login" aria-pressed="${!up}">ورود</button><button data-m="signup" aria-pressed="${up}">ثبت‌نام</button></div>`}
       ${msgs()}
       <form id="fm" novalidate>
-        ${up ? `<div class="f"><label for="nm">نام و نام خانوادگی</label><input id="nm" autocomplete="name" value="${esc(S.name)}" placeholder="مثلاً سارا رضایی"></div>
-        <div class="f"><label for="tm">تیم</label><select id="tm">${TEAMS.map((t) => `<option ${S.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div>` : ''}
-        <div class="f"><label for="em">ایمیل</label><input id="em" type="email" class="ltr" autocomplete="email" value="${esc(S.email)}" placeholder="name@digikala.com"></div>
-        ${fg ? '' : `<div class="f"><label for="pw">رمز</label><input id="pw" type="password" class="ltr" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'دست‌کم ۸ کاراکتر' : ''}"></div>`}
+        ${up ? `<div class="f"><label for="nm">نام و نام خانوادگی</label><div class="ifl">${ic('user')}<input id="nm" autocomplete="name" value="${esc(S.name)}" placeholder="مثلاً سارا رضایی"></div></div>
+        <div class="f"><label for="tm">تیم</label><div class="ifl">${ic('team')}<select id="tm">${TEAMS.map((t) => `<option ${S.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>` : ''}
+        <div class="f"><label for="em">ایمیل</label><div class="ifl">${ic('mail')}<input id="em" type="email" class="ltr" autocomplete="email" value="${esc(S.email)}" placeholder="name@digikala.com"></div></div>
+        ${fg ? '' : `<div class="f"><label for="pw">رمز</label><div class="ifl">${ic('lock')}<input id="pw" type="password" class="ltr pw" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'دست‌کم ۸ کاراکتر' : '••••••••'}"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>`}
         <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${fg ? 'ارسال لینک' : up ? 'ثبت‌نام و درخواست دسترسی' : 'ورود'}</button>
       </form>
-      <button class="lnk" data-m="${fg ? 'login' : 'forgot'}">${fg ? 'بازگشت به ورود' : 'رمزت را فراموش کرده‌ای؟'}</button>`;
+      <button class="lnk" data-m="${fg ? 'login' : 'forgot'}">${fg ? 'بازگشت به ورود' : 'رمزت را فراموش کرده‌ای؟'}</button>${trust}`;
     return;
   }
   const m = S.me;
   if (m.status === 'pending') {
-    el.innerHTML = `<div class="st"><div class="ic p">⏳</div><div><h2>در انتظار تأیید</h2><div class="who ltr">${esc(m.email)}</div></div></div>
-      <p class="sub">درخواستت ثبت شد. به‌محض تأیید ادمین، فایل نصب همین‌جا باز می‌شود.</p>${msgs()}
+    el.innerHTML = `${steps(2)}<div class="st"><div class="ic p">⏳</div><div><h2>درخواستت رسید</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+      <p class="sub">حسابت ساخته شد و برای ادمین ابزار فرستاده شد. به‌محض تأیید، فایل نصب همین‌جا باز می‌شود.</p>${msgs()}
       <div class="row"><button class="btn pri" data-x="re">بررسی دوباره</button><button class="btn" data-x="out">خروج</button></div>`;
     return;
   }
@@ -269,7 +294,7 @@ function view() {
     return;
   }
   const r = S.rel;
-  el.innerHTML = `<div class="st"><div class="ic a">✓</div><div><h2>${m.name ? 'سلام ' + esc(m.name) : 'دسترسی فعال است'}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+  el.innerHTML = `${steps(3)}<div class="st"><div class="ic a">✓</div><div><h2>${m.name ? 'سلام ' + esc(m.name) : 'دسترسی فعال است'}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
     ${msgs()}
     ${r ? `<div class="dl"><b>نسخه‌ی ${fa(r.version)}</b>${r.size_bytes ? ` <span class="who">· ${fa(Math.round(r.size_bytes / 1024))} KB</span>` : ''}${(r.notes || []).length ? `<ul>${r.notes.slice(0, 5).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
       <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود فایل نصب</button>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
@@ -286,6 +311,7 @@ async function load() {
 }
 
 $('#acct').addEventListener('click', async (e) => {
+  const ey = e.target.closest('[data-eye]'); if (ey) { const i = ey.parentElement.querySelector('input'); i.type = i.type === 'password' ? 'text' : 'password'; ey.classList.toggle('on', i.type === 'text'); return; }
   const m = e.target.closest('[data-m]'); if (m) { S.mode = m.dataset.m; S.err = S.ok = ''; return view(); }
   const x = e.target.closest('[data-x]'); if (!x) return;
   S.err = S.ok = '';
