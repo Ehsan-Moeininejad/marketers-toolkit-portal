@@ -13,7 +13,6 @@
 @font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/vazirmatn-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Vazirmatn;font-weight:800;src:url(fonts/vazirmatn-latin-800-normal.woff2) format('woff2');font-display:swap}
 :root{--bg:#ffffff;--soft:#f5f5f5;--soft2:#f0f0f1;--line:#e0e0e2;--ink:#23254e;--ink2:#62666d;--ink3:#a1a3a8;--acc:#ef4056;--acc2:#d32f45;--accs:#fff1f3;--ok:#00a049;--oks:#e6f7ee;--warn:#f9a825;--warns:#fff8e6;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#121318;--soft:#1b1d24;--soft2:#22252d;--line:#2c2f38;--ink:#f1f1f3;--ink2:#b7b9c0;--ink3:#80838c;--acc:#ef4056;--acc2:#ff5c70;--accs:#2b1519;--ok:#3ccf7d;--oks:#10281b;--warn:#f9b937;--warns:#2b230e;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--acc)}
@@ -307,7 +306,7 @@ function view() {
     return;
   }
   const r = S.rel;
-  el.innerHTML = `${steps(3)}<div class="st"><div class="ic a">✓</div><div><h2>${m.name ? 'سلام ' + esc(m.name) : 'دسترسی فعال است'}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+  el.innerHTML = `${steps(3)}<div class="st"><div class="ic a">✓</div><div><h2>سلام ${esc(m.name || m.email.split('@')[0])}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
     ${msgs()}
     ${r ? `<div class="dl"><b>نسخه‌ی ${fa(r.version)}</b>${r.size_bytes ? ` <span class="who">· ${fa(Math.round(r.size_bytes / 1024))} KB</span>` : ''}${(r.notes || []).length ? `<ul>${r.notes.slice(0, 5).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
       <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود فایل نصب</button>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
