@@ -15,6 +15,8 @@ const FA = {
   'Email not confirmed': 'ایمیلت هنوز تأیید نشده.',
   'Password should be at least 6 characters': 'رمز باید دست‌کم ۶ کاراکتر باشد.',
   'Unable to validate email address: invalid format': 'ایمیل درست نیست.',
+  'Token has expired or is invalid': 'کد درست نیست یا منقضی شده؛ یک کد تازه بگیر.',
+  'New password should be different': 'رمز جدید باید با رمز قبلی فرق داشته باشد.',
 };
 function errText(j, status) {
   const m = (j && (j.msg || j.message || j.error_description || j.error)) || 'HTTP ' + status;
@@ -46,6 +48,12 @@ export async function signIn(email, password) {
 }
 export async function resetPassword(email, redirectTo) {
   await call('/auth/v1/recover' + (redirectTo ? '?redirect_to=' + encodeURIComponent(redirectTo) : ''), { method: 'POST', body: { email: email.trim().toLowerCase() } });
+}
+// password reset with the 6-digit code from the email (mail scanners can't use it up the way they do with links)
+export async function verifyRecovery(email, code) {
+  const j = await call('/auth/v1/verify', { method: 'POST', body: { type: 'recovery', email: email.trim().toLowerCase(), token: String(code).replace(/\D/g, '') } });
+  if (!j || !j.access_token) throw new Error('کد درست نیست یا منقضی شده.');
+  const s = keep(j); await save(s); return s;
 }
 export async function signOut() {
   const s = await load();

@@ -12,8 +12,8 @@
 @font-face{font-family:Vazirmatn;font-weight:400;src:url(fonts/vazirmatn-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Vazirmatn;font-weight:700;src:url(fonts/vazirmatn-latin-700-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Vazirmatn;font-weight:800;src:url(fonts/vazirmatn-latin-800-normal.woff2) format('woff2');font-display:swap}
-:root{--bg:#fff;--soft:#f6f7f9;--line:#e4e7ec;--ink:#101828;--ink2:#475467;--ink3:#98a2b3;--acc:#e11d48;--acc2:#be123c;--accs:#fff1f3;--ok:#067647;--oks:#ecfdf3;--warn:#b54708;--warns:#fffaeb;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0c111d;--soft:#161b26;--line:#262b36;--ink:#f5f5f6;--ink2:#cecfd2;--ink3:#85888e;--acc:#f43f5e;--acc2:#fb7185;--accs:#2a1219;--ok:#47cd89;--oks:#0b2a1c;--warn:#fdb022;--warns:#2d2009;color-scheme:dark}}
+:root{--bg:#ffffff;--soft:#f5f5f5;--soft2:#f0f0f1;--line:#e0e0e2;--ink:#23254e;--ink2:#62666d;--ink3:#a1a3a8;--acc:#ef4056;--acc2:#d32f45;--accs:#fff1f3;--ok:#00a049;--oks:#e6f7ee;--warn:#f9a825;--warns:#fff8e6;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--soft:#1b1d24;--soft2:#22252d;--line:#2c2f38;--ink:#f1f1f3;--ink2:#b7b9c0;--ink3:#80838c;--acc:#ef4056;--acc2:#ff5c70;--accs:#2b1519;--ok:#3ccf7d;--oks:#10281b;--warn:#f9b937;--warns:#2b230e;color-scheme:dark}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,Tahoma,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:var(--acc)}
@@ -25,9 +25,9 @@ a{color:var(--acc)}
 <body>
 
 <style>
-.nav{border-bottom:1px solid var(--line)}
+.nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
 .nav .wrap{display:flex;align-items:center;gap:12px;height:64px}
-.logo{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#e11d48,#7c1d6f);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px;flex:none}
 .nav b{font-size:16px}
 .nav .sp{flex:1}
 .nav a.l{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;border-radius:8px}
@@ -38,29 +38,29 @@ a{color:var(--acc)}
   <a class="l" href="#install">نصب</a><a class="l" href="#tools">ابزارها</a><a class="l" href="#faq">سؤال‌ها</a></div></header>
 
 <style>
-.hero{background:#101828;color:#fff}
+.hero{background:linear-gradient(180deg,var(--soft) 0%,var(--bg) 100%);color:var(--ink);border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
 .hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15;margin:0 0 14px;font-weight:800}
-.hero p.lead{font-size:18px;color:#cbd5e1;margin:0 0 24px;max-width:560px}
+.hero p.lead{font-size:18px;color:var(--ink2);margin:0 0 24px;max-width:560px}
 .steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:600px}
-.steps3 div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:14px}
-.steps3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--acc);font-weight:800;font-size:13px;margin-bottom:6px}
+.steps3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.steps3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:800;font-size:13px;margin-bottom:6px}
 .steps3 b{display:block;font-size:15px}
-.steps3 span{font-size:13px;color:#cbd5e1;line-height:1.6;display:block}
+.steps3 span{font-size:13px;color:var(--ink2);line-height:1.6;display:block}
 @media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.steps3{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--bg);color:var(--ink);border-radius:20px;padding:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.card{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 12px 32px -12px rgba(35,37,78,.18)}
 .card h2{margin:0 0 4px;font-size:21px}
 .card .sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--soft2);border-radius:10px;padding:4px;margin-bottom:16px}
 .seg button{all:unset;text-align:center;padding:9px;border-radius:9px;font-weight:700;font-size:14px;cursor:pointer;color:var(--ink2)}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(16,24,40,.12)}
 .seg button:focus-visible{outline:2px solid var(--acc)}
 label{display:block;font-size:13px;font-weight:700;margin:0 0 5px;color:var(--ink2)}
 .f{margin-bottom:12px}
-input,select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-color:transparent}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
+input,select{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid var(--line);border-radius:8px;background:var(--soft);background:var(--bg);color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--acc);background:var(--bg);box-shadow:0 0 0 3px var(--accs)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;font-size:15px;cursor:pointer;text-decoration:none}
 .btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 .btn.pri:hover{background:var(--acc2)}
 .btn.block{width:100%}
@@ -95,7 +95,7 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-co
 .trust{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--ink3);margin:14px 0 0;line-height:1.8}
 .card{border:1px solid var(--line)}
 .card .logo2{display:none}
-.btn.pri{box-shadow:0 8px 18px -8px rgba(225,29,72,.7)}
+.btn.pri{box-shadow:none}
 
 </style>
 <section class="hero"><div class="wrap">
@@ -113,26 +113,27 @@ input:focus,select:focus{outline:2px solid var(--acc);outline-offset:0;border-co
 
 <style>
 section.b{padding:56px 0;border-bottom:1px solid var(--line)}
+section.b:nth-of-type(even){background:var(--soft)}
 section.b h2{font-size:clamp(24px,3vw,32px);line-height:1.2;margin:0 0 8px}
 section.b p.intro{color:var(--ink2);margin:0 0 26px;max-width:720px}
 .ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:760px){.ways{grid-template-columns:minmax(0,1fr)}}
-.way{border:1px solid var(--line);border-radius:18px;padding:22px}
+.way{border:1px solid var(--line);border-radius:12px;padding:22px;background:var(--bg)}
 .way h3{margin:0 0 4px;font-size:19px}
-.way .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--accs);color:var(--acc);margin-bottom:8px}
+.way .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 10px;border-radius:6px;background:var(--accs);color:var(--acc);margin-bottom:8px}
 ol.g{list-style:none;counter-reset:s;margin:14px 0 0;padding:0}
 ol.g li{counter-increment:s;position:relative;padding:0 42px 14px 0}
-ol.g li::before{content:counter(s);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+ol.g li::before{content:counter(s);position:absolute;right:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:13px}
 ol.g b{display:block}
 ol.g span{color:var(--ink2);font-size:15px}
 kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1px solid var(--line);border-bottom-width:2px;border-radius:7px;background:var(--soft);direction:ltr;display:inline-block}
-.say{display:flex;gap:8px;align-items:center;background:var(--soft);border-radius:12px;padding:10px 12px;margin-top:8px;font-weight:700}
+.say{display:flex;gap:8px;align-items:center;background:var(--soft2);border-radius:8px;padding:10px 12px;margin-top:8px;font-weight:700}
 .say span{flex:1}
 .say button{all:unset;cursor:pointer;font-size:13px;color:var(--acc);font-weight:800;padding:4px 8px;border-radius:8px}
 .say button:focus-visible{outline:2px solid var(--acc)}
 .open3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
 @media(max-width:760px){.open3{grid-template-columns:minmax(0,1fr)}}
-.open3 div{background:var(--soft);border-radius:14px;padding:16px}
+.open3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
 .open3 b{display:block;margin-bottom:4px}
 .open3 span{color:var(--ink2);font-size:14px}
 </style>
@@ -144,7 +145,7 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
       <ol class="g">
         <li><b>اسکیل نصب را اضافه کن</b><span>فایل <a href="marketers-toolkit.skill" download>marketers-toolkit.skill</a> را دانلود کن و در Claude به Skills اضافه کن (یک بار).</span></li>
         <li><b>به Claude بگو</b><div class="say"><span>تولکیت رو نصب کن</span><button data-copy="تولکیت رو نصب کن">کپی</button></div><span>Claude فایل zip دانلودشده را پیدا می‌کند، در پوشه‌ی Documents باز می‌کند و قدم آخر را نشانت می‌دهد.</span></li>
-        <li><b>یک کلیک در کروم</b><span>در صفحه‌ی <span class="ltr">chrome://extensions</span> «Developer mode» را روشن کن و «Load unpacked» را بزن و پوشه‌ی <b>MarketersToolkit</b> را انتخاب کن. این کار را فقط کروم اجازه می‌دهد خودت انجام دهی.</span></li>
+        <li><b>یک کلیک در کروم</b><span>در صفحه‌ی <span class="ltr">chrome://extensions</span> «Developer mode» را روشن کن و «Load unpacked» را بزن و پوشه‌ی <span class="ltr" style="font-weight:700">MarketersToolkit</span> را انتخاب کن. این کار را فقط کروم اجازه می‌دهد خودت انجام دهی.</span></li>
       </ol></div>
     <div class="way"><h3>نصب دستی</h3>
       <ol class="g">
@@ -163,18 +164,18 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
 
 
 <style>
-#admin{display:none;background:var(--soft)}
+#admin{display:none;background:var(--soft2)!important}
 #admin.on{display:block}
 .adm-tabs{display:flex;gap:6px;margin:0 0 16px;flex-wrap:wrap}
-.adm-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:10px;font-weight:800;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line)}
+.adm-tabs button{all:unset;cursor:pointer;padding:8px 14px;border-radius:8px;font-weight:800;font-size:14px;color:var(--ink2);background:var(--bg);border:1px solid var(--line)}
 .adm-tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .adm-tabs button:focus-visible{outline:2px solid var(--acc)}
-.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:8px}
 .mrow .who2 b{font-size:15px}.mrow .meta{font-size:13px;color:var(--ink3)}
 .mrow .acts{display:flex;gap:6px;flex-wrap:wrap}
 .mrow .btn{min-height:38px;padding:0 14px;font-size:13.5px}
 .cnt{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acc);color:#fff;font-size:12px;margin-inline-start:4px}
-.pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.pub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
 .pub .full{grid-column:1/-1}
 @media(max-width:640px){.pub{grid-template-columns:minmax(0,1fr)}.mrow{grid-template-columns:minmax(0,1fr)}}
 textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);min-height:84px}
@@ -190,12 +191,16 @@ textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px sol
 .tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:900px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.tools{grid-template-columns:minmax(0,1fr)}}
-.tool{border:1px solid var(--line);border-radius:16px;padding:16px}
+.tool{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);transition:box-shadow .2s,border-color .2s}
+.tool:hover{border-color:var(--acc);box-shadow:0 8px 20px -12px rgba(239,64,86,.45)}
 .tool b{font-size:16px}
+.tool .tic{width:34px;height:34px;border-radius:9px;background:var(--accs);color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:14px;margin-bottom:10px}
+.tool.soon .tic{background:var(--soft2);color:var(--ink3)}
 .tool p{margin:4px 0 0;color:var(--ink2);font-size:14px;line-height:1.7}
 .pill{font-size:11.5px;font-weight:800;padding:1px 9px;border-radius:999px;margin-inline-start:6px;vertical-align:2px}
 .pill.on{background:var(--oks);color:var(--ok)}.pill.beta{background:var(--warns);color:var(--warn)}.pill.soon{background:var(--soft);color:var(--ink3)}
 .tool.soon{background:var(--soft);border-color:transparent}
+.tool.soon:hover{box-shadow:none;border-color:transparent}
 </style>
 <section class="b" id="tools"><div class="wrap">
   <h2>ابزارها</h2>
@@ -208,7 +213,7 @@ textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px sol
 .faq details{border-bottom:1px solid var(--line);padding:14px 0}
 .faq summary{font-weight:800;cursor:pointer;font-size:16px}
 .faq p{color:var(--ink2);margin:8px 0 0}
-footer{padding:28px 0 40px;color:var(--ink3);font-size:13px}
+footer{padding:28px 0 40px;color:var(--ink3);font-size:13px;background:var(--bg)}
 </style>
 <section class="b" id="faq"><div class="wrap faq">
   <h2>سؤال‌ها</h2>
@@ -245,7 +250,7 @@ const TOOLS = [
   ['تحلیلگر بیزنس', 'تارگت و ران‌ریت، اکتیو کاستومر و اقدام امروز', 'soon'],
 ];
 const PL = { on: 'فعال', beta: 'بتا', soon: 'به‌زودی' };
-$('#toolgrid').innerHTML = TOOLS.map(([t, d, s]) => `<div class="tool ${s}"><b>${t}</b><span class="pill ${s}">${PL[s]}</span><p>${d}</p></div>`).join('');
+$('#toolgrid').innerHTML = TOOLS.map(([t, d, s], i) => `<div class="tool ${s}"><div class="tic">${fa(i + 1)}</div><b>${t}</b><span class="pill ${s}">${PL[s]}</span><p>${d}</p></div>`).join('');
 
 document.addEventListener('click', async (e) => {
   const c = e.target.closest('[data-copy]');
@@ -260,15 +265,23 @@ const trust = `<p class="trust"><span aria-hidden="true">🔒</span><span>رمز
 
 function view() {
   const el = $('#acct');
+  if (S.mode === 'code') {
+    el.innerHTML = `<h2>کد را وارد کن</h2><p class="sub">یک کد ۶ رقمی به <b class="ltr">${esc(S.email)}</b> فرستادیم (اگر نیست، پوشه‌ی Spam را هم ببین). کد و رمز جدید را بنویس.</p>${msgs()}
+      <form id="fm" novalidate><div class="f"><label for="cd">کد ۶ رقمی</label><div class="ifl">${ic('mail')}<input id="cd" class="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:4px;font-weight:700"></div></div>
+      <div class="f"><label for="p1">رمز جدید</label><div class="ifl">${ic('lock')}<input id="p1" type="password" class="ltr pw" autocomplete="new-password" placeholder="دست‌کم ۸ کاراکتر"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>
+      <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز و ورود</button></form>
+      <button class="lnk" data-m="forgot">کد نرسید؟ دوباره بفرست</button>${trust}`;
+    return;
+  }
   if (S.mode === 'reset') {
     el.innerHTML = `<h2>رمز جدید</h2><p class="sub">رمز تازه‌ات را بنویس.</p>${msgs()}
-      <form id="fm"><div class="f"><label for="p1">رمز جدید</label><input id="p1" type="password" class="ltr" autocomplete="new-password" required minlength="8"></div>
+      <form id="fm" novalidate><div class="f"><label for="p1">رمز جدید</label><div class="ifl">${ic('lock')}<input id="p1" type="password" class="ltr pw" autocomplete="new-password" placeholder="دست‌کم ۸ کاراکتر"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>
       <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز</button></form>${S.me ? '<button class="lnk" data-m="login">انصراف</button>' : ''}`;
     return;
   }
   if (!S.me) {
     const up = S.mode === 'signup', fg = S.mode === 'forgot';
-    el.innerHTML = `${up ? steps(1) : ''}<h2>${fg ? 'بازیابی رمز' : up ? 'ثبت‌نام' : 'ورود'}</h2><p class="sub">${fg ? 'لینک تعیین رمز جدید به ایمیلت می‌رود.' : up ? 'بعد از ثبت‌نام، ادمین ابزار درخواستت را تأیید می‌کند.' : 'با ایمیل و رمزی که ثبت‌نام کرده‌ای.'}</p>
+    el.innerHTML = `${up ? steps(1) : ''}<h2>${fg ? 'بازیابی رمز' : up ? 'ثبت‌نام' : 'ورود'}</h2><p class="sub">${fg ? 'یک کد ۶ رقمی به ایمیلت می‌رود.' : up ? 'بعد از ثبت‌نام، ادمین ابزار درخواستت را تأیید می‌کند.' : 'با ایمیل و رمزی که ثبت‌نام کرده‌ای.'}</p>
       ${fg ? '' : `<div class="seg" role="tablist"><button data-m="login" aria-pressed="${!up}">ورود</button><button data-m="signup" aria-pressed="${up}">ثبت‌نام</button></div>`}
       ${msgs()}
       <form id="fm" novalidate>
@@ -276,7 +289,7 @@ function view() {
         <div class="f"><label for="tm">تیم</label><div class="ifl">${ic('team')}<select id="tm">${TEAMS.map((t) => `<option ${S.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>` : ''}
         <div class="f"><label for="em">ایمیل</label><div class="ifl">${ic('mail')}<input id="em" type="email" class="ltr" autocomplete="email" value="${esc(S.email)}" placeholder="name@digikala.com"></div></div>
         ${fg ? '' : `<div class="f"><label for="pw">رمز</label><div class="ifl">${ic('lock')}<input id="pw" type="password" class="ltr pw" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'دست‌کم ۸ کاراکتر' : '••••••••'}"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>`}
-        <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${fg ? 'ارسال لینک' : up ? 'ثبت‌نام و درخواست دسترسی' : 'ورود'}</button>
+        <button class="btn pri block" ${S.busy ? 'disabled' : ''}>${fg ? 'ارسال کد' : up ? 'ثبت‌نام و درخواست دسترسی' : 'ورود'}</button>
       </form>
       <button class="lnk" data-m="${fg ? 'login' : 'forgot'}">${fg ? 'بازگشت به ورود' : 'رمزت را فراموش کرده‌ای؟'}</button>${trust}`;
     return;
@@ -331,6 +344,23 @@ $('#acct').addEventListener('submit', async (e) => {
   e.preventDefault(); if (S.busy) return;
   S.err = S.ok = '';
   const pw = ($('#pw') || $('#p1') || {}).value || '';
+  if (S.mode === 'code') {
+    el.innerHTML = `<h2>کد را وارد کن</h2><p class="sub">یک کد ۶ رقمی به <b class="ltr">${esc(S.email)}</b> فرستادیم (اگر نیست، پوشه‌ی Spam را هم ببین). کد و رمز جدید را بنویس.</p>${msgs()}
+      <form id="fm" novalidate><div class="f"><label for="cd">کد ۶ رقمی</label><div class="ifl">${ic('mail')}<input id="cd" class="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:4px;font-weight:700"></div></div>
+      <div class="f"><label for="p1">رمز جدید</label><div class="ifl">${ic('lock')}<input id="p1" type="password" class="ltr pw" autocomplete="new-password" placeholder="دست‌کم ۸ کاراکتر"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>
+      <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز و ورود</button></form>
+      <button class="lnk" data-m="forgot">کد نرسید؟ دوباره بفرست</button>${trust}`;
+    return;
+  }
+  if (S.mode === 'code') {
+    const code = (($('#cd') || {}).value || '').replace(/\D/g, '');
+    if (code.length < 6) { S.err = 'کد ۶ رقمی را کامل بنویس.'; return view(); }
+    if (pw.length < 8) { S.err = 'رمز دست‌کم ۸ کاراکتر باشد.'; return view(); }
+    S.busy = true; view();
+    try { await sb.verifyRecovery(S.email, code); await sb.updatePassword(pw); S.mode = 'login'; S.busy = false; await load(); S.ok = 'رمز عوض شد و وارد شدی.'; return view(); }
+    catch (err) { S.err = err.message; }
+    S.busy = false; return view();
+  }
   if (S.mode === 'reset') {
     if (pw.length < 8) { S.err = 'رمز دست‌کم ۸ کاراکتر باشد.'; return view(); }
     S.busy = true; view();
@@ -342,7 +372,7 @@ $('#acct').addEventListener('submit', async (e) => {
   if (S.mode !== 'forgot' && pw.length < (S.mode === 'signup' ? 8 : 1)) { S.err = S.mode === 'signup' ? 'رمز دست‌کم ۸ کاراکتر باشد.' : 'رمز را بنویس.'; return view(); }
   S.busy = true; view();
   try {
-    if (S.mode === 'forgot') { await sb.resetPassword(S.email, location.origin + location.pathname); S.ok = 'اگر این ایمیل ثبت شده باشد، لینک برایش رفت.'; }
+    if (S.mode === 'forgot') { await sb.resetPassword(S.email, location.origin + location.pathname); S.mode = 'code'; }
     else if (S.mode === 'signup') {
       const ss = await sb.signUp(S.email, pw, { name: S.name.trim(), team: S.team });
       if (!ss) { S.mode = 'login'; S.ok = 'ثبت شد. لینک تأیید به ایمیلت رفت؛ رویش بزن تا درخواستت برای ادمین برود.'; }
@@ -437,8 +467,10 @@ $('#admin').addEventListener('submit', async (e) => {
       if ((r && r.type === 'recovery') || /type=recovery/.test(H) || /#reset/.test(H)) { S.mode = 'reset'; await load(); S.mode = 'reset'; return view(); }
       S.ok = 'ایمیلت تأیید شد.';
     } catch (e) { S.err = 'لینک منقضی شده؛ دوباره امتحان کن.'; }
+  } else if (H === '#forgot') {
+    S.mode = 'forgot'; history.replaceState(null, '', location.pathname);
   } else if (/error_description=/.test(location.hash)) {
-    S.err = 'لینک منقضی شده یا قبلاً استفاده شده؛ دوباره وارد شو.'; history.replaceState(null, '', location.pathname);
+    S.mode = 'forgot'; S.err = 'این لینک دیگر معتبر نیست (گاهی اسکنر ایمیل شرکت قبل از تو بازش می‌کند). ایمیلت را بزن تا یک کد ۶ رقمی برایت بفرستیم.'; history.replaceState(null, '', location.pathname);
   }
   load();
 })();
