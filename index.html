@@ -356,9 +356,9 @@ function view() {
     return;
   }
   const r = S.rel;
-  const first = (m.name || m.email.split('@')[0]).split(' ')[0];
+  const first = m.name && !m.name.includes('@') ? m.name.trim().split(/\s+/)[0] : '';
   const notes = (r && r.notes) || [];
-  el.innerHTML = `<div class="hi"><h2>سلام ${esc(first)}</h2><span class="who ltr">${esc(m.email)}</span></div>
+  el.innerHTML = `<div class="hi"><h2>سلام${first ? ' ' + esc(first) : ''}</h2><span class="who ltr">${esc(m.email)}</span></div>
     ${msgs()}
     ${r ? `<div class="dl"><div class="vh"><b>نسخه‌ی ${fa(r.version)}</b><span class="who">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}</span></div>
         ${notes.length ? `<ul>${notes.slice(0, 2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 2 ? `<details><summary>همه‌ی تغییرات</summary><ul>${notes.slice(2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}` : ''}</div>
