@@ -137,27 +137,42 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
 .open3 span{color:var(--ink2);font-size:14px}
 </style>
 <section class="b" id="install"><div class="wrap">
-  <h2>نصب و باز کردن</h2>
-  <p class="intro">بعد از تأیید، فایل zip آخرین نسخه را از کادر بالا دانلود کن. نصب یک بار انجام می‌شود و آپدیت‌ها خودشان اعلام می‌شوند.</p>
+  <h2>چطور کار می‌کند</h2>
+  <p class="intro">دو نوع کار داریم. کارهای سریع داخل خود ابزار انجام می‌شوند. کارهای سنگین را Claude خودت با اسکیل‌های تیم روی پنل‌هایی که لاگینی انجام می‌دهد؛ ابزار فقط درخواست را کامل و استاندارد می‌کند و با یک کلیک به Claude می‌دهد. نه کلید API لازم است و نه هزینه‌ی اضافه.</p>
+  <div class="ways">
+    <div class="way"><span class="tag">داخل ابزار، فوری</span><h3>کارهای سریع</h3>
+      <ol class="g">
+        <li><b>نیمینگ و UTM</b><span>Action Name، عنوان وچر، UTM و تگ طبق استاندارد تیم.</span></li>
+        <li><b>لینک‌ساز و متن کانال</b><span>لینک با UTM درست؛ متن پیامک، پوش و اینباکس با شمارش پارت.</span></li>
+        <li><b>ساخت وچر</b><span>روی تب ادمین که خودت لاگینی، با کارت پیش‌نمایش و چک کامل.</span></li>
+      </ol></div>
+    <div class="way"><span class="tag">با Claude خودت</span><h3>کارهای سنگین</h3>
+      <ol class="g">
+        <li><b>درخواست را در ابزار بنویس</b><span>لندینگ، PLP، گردونه، سگمنت، اکشن و جرنی، QC، کمپین‌بیلدر. ابزار چیزهای کم را می‌پرسد.</span></li>
+        <li><b>«اجرا با Claude»</b><span>درخواست کامل در Claude خودت باز می‌شود؛ Claude با Claude in Chrome روی پنل‌ها می‌سازد، تست می‌گیرد و خطا را درست می‌کند.</span></li>
+        <li><b>هیچ چیز بی‌اجازه لانچ نمی‌شود</b><span>همه‌چیز درفت و تست است تا خودت در چت بگویی «لانچ کن».</span></li>
+      </ol></div>
+  </div>
+  <h2 style="margin-top:44px">نصب (یک بار، حدود ۵ دقیقه)</h2>
+  <p class="intro">پیش‌نیاز: حساب Claude (اپ دسکتاپ یا claude.ai) و افزونه‌ی <b>Claude in Chrome</b> روی کروم. بعد از تأیید ادمین، از کادر بالا دو فایل می‌گیری: افزونه (zip) و پکیج اسکیل.</p>
   <div class="ways">
     <div class="way"><span class="tag">پیشنهادی</span><h3>نصب با Claude</h3>
       <ol class="g">
-        <li><b>اسکیل نصب را اضافه کن</b><span>فایل <a href="marketers-toolkit.skill" download>marketers-toolkit.skill</a> را دانلود کن و در Claude به Skills اضافه کن (یک بار).</span></li>
-        <li><b>به Claude بگو</b><div class="say"><span>تولکیت رو نصب کن</span><button data-copy="تولکیت رو نصب کن">کپی</button></div><span>Claude فایل zip دانلودشده را پیدا می‌کند، در پوشه‌ی Documents باز می‌کند و قدم آخر را نشانت می‌دهد.</span></li>
-        <li><b>یک کلیک در کروم</b><span>در صفحه‌ی <span class="ltr">chrome://extensions</span> «Developer mode» را روشن کن و «Load unpacked» را بزن و پوشه‌ی <span class="ltr" style="font-weight:700">MarketersToolkit</span> را انتخاب کن. این کار را فقط کروم اجازه می‌دهد خودت انجام دهی.</span></li>
+        <li><b>پکیج اسکیل را اضافه کن</b><span>فایل .skill را در Claude از Settings ← Capabilities ← Skills با «Upload» اضافه کن.</span></li>
+        <li><b>به Claude بگو</b><div class="say"><span>تولکیت رو نصب کن</span><button data-copy="تولکیت رو نصب کن">کپی</button></div><span>Claude فایل zip را باز می‌کند و قدم آخر را نشانت می‌دهد.</span></li>
+        <li><b>یک کلیک در کروم</b><span>در <span class="ltr">chrome://extensions</span> «Developer mode» را روشن کن، «Load unpacked» را بزن و پوشه‌ی <span class="ltr" style="font-weight:700">MarketersToolkit</span> را انتخاب کن.</span></li>
       </ol></div>
     <div class="way"><h3>نصب دستی</h3>
       <ol class="g">
-        <li><b>دانلود</b><span>فایل zip را از کادر بالا بگیر و باز (Extract) کن.</span></li>
-        <li><b>صفحه‌ی افزونه‌ها</b><span>در کروم برو به <span class="ltr">chrome://extensions</span> و «Developer mode» را بالای صفحه روشن کن.</span></li>
-        <li><b>Load unpacked</b><span>پوشه‌ی بازشده را انتخاب کن. آیکون Toolkit را از نماد پازل کنار آدرس‌بار سنجاق کن.</span></li>
-        <li><b>ورود</b><span>با همین ایمیل و رمز در افزونه وارد شو.</span></li>
+        <li><b>افزونه</b><span>zip را باز کن؛ در <span class="ltr">chrome://extensions</span> با «Load unpacked» پوشه را انتخاب کن و Toolkit را از آیکون پازل سنجاق کن.</span></li>
+        <li><b>اسکیل</b><span>فایل .skill را در Claude ← Settings ← Capabilities ← Skills آپلود کن.</span></li>
+        <li><b>ورود</b><span>در افزونه با همین ایمیل و رمز وارد شو.</span></li>
       </ol></div>
   </div>
   <div class="open3">
-    <div><b>کلید میانبر</b><span>روی هر صفحه <kbd>Ctrl + Shift + K</kbd> (در مک <kbd>⌘ + Shift + K</kbd>) ویجت شناور را باز و بسته می‌کند.</span></div>
+    <div><b>کلید میانبر</b><span>روی هر صفحه <kbd>Ctrl + Shift + K</kbd> (در مک <kbd>⌘ + Shift + K</kbd>) ویجت را باز و بسته می‌کند.</span></div>
     <div><b>با یک جمله به Claude</b><div class="say"><span>تولکیت رو بیار بالا</span><button data-copy="تولکیت رو بیار بالا">کپی</button></div></div>
-    <div><b>ساید‌پنل</b><span>کلیک روی آیکون Toolkit در نوار کروم، ابزار را کنار صفحه باز می‌کند.</span></div>
+    <div><b>آپدیت</b><span>نسخه‌ی جدید که بیاید نوتیف کروم و برچسب «new» می‌بینی. به Claude بگو «تولکیت رو آپدیت کن»؛ اگر پکیج اسکیل هم عوض شده، دوباره آپلودش کن.</span></div>
   </div>
 </div></section>
 
@@ -221,6 +236,8 @@ footer{padding:28px 0 40px;color:var(--ink3);font-size:13px;background:var(--bg)
   <details><summary>اطلاعات من کجا ذخیره می‌شود؟</summary><p>فقط نام، تیم و ایمیل برای مدیریت دسترسی ثبت می‌شود. گفتگوها و تنظیماتت فقط در مرورگر خودت می‌ماند. رمز پنل‌ها، کد تأیید و توکن هیچ‌وقت ذخیره نمی‌شود.</p></details>
   <details><summary>نسخه‌ی جدید آمد؛ چه کنم؟</summary><p>روی آیکون افزونه «new» می‌آید. داخل ابزار «دانلود» را بزن و zip را به Claude بده و بگو «تولکیت رو آپدیت کن». گفتگوها و تنظیماتت می‌ماند.</p></details>
   <details><summary>رمزم را فراموش کرده‌ام</summary><p>در کادر ورود «رمزت را فراموش کرده‌ای؟» را بزن؛ لینک تعیین رمز جدید به ایمیلت می‌رود و به همین صفحه برمی‌گرداند.</p></details>
+  <details><summary>کلید API لازم است؟</summary><p>نه. کارهای سنگین با حساب Claude خودت انجام می‌شود و ابزار فقط درخواست را آماده می‌کند.</p></details>
+  <details><summary>اسکیل‌ها آپدیت شدند؛ چه کنم؟</summary><p>در کادر بالا «دانلود پکیج اسکیل Claude» را بزن و همان فایل را دوباره در Claude آپلود کن؛ جای قبلی را می‌گیرد.</p></details>
   <details><summary>چرا Claude نمی‌تواند Load unpacked را خودش بزند؟</summary><p>کروم صفحه‌ی افزونه‌ها را برای امنیت فقط در اختیار خود کاربر می‌گذارد. این یک کلیک فقط بار اول لازم است.</p></details>
 </div></section>
 <footer><div class="wrap">Marketer's Toolkit · ابزار داخلی تیم مارکتینگ دیجی‌کالا</div></footer>
@@ -309,7 +326,8 @@ function view() {
   el.innerHTML = `${steps(3)}<div class="st"><div class="ic a">✓</div><div><h2>سلام ${esc(m.name || m.email.split('@')[0])}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
     ${msgs()}
     ${r ? `<div class="dl"><b>نسخه‌ی ${fa(r.version)}</b>${r.size_bytes ? ` <span class="who">· ${fa(Math.round(r.size_bytes / 1024))} KB</span>` : ''}${(r.notes || []).length ? `<ul>${r.notes.slice(0, 5).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
-      <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود فایل نصب</button>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
+      <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود افزونه (zip)</button>
+      ${r.skills_path ? `<button class="btn block" style="margin-top:8px" data-x="dls" ${S.busy ? 'disabled' : ''}>دانلود پکیج اسکیل Claude</button>` : ''}` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
     <div class="row" style="margin-top:10px"><a class="btn" href="#install">راهنمای نصب</a><button class="btn" data-x="pw">تغییر رمز</button><button class="btn" data-x="out">خروج</button></div>`;
 }
 const msgs = () => (S.err ? `<div class="msg err">${esc(S.err)}</div>` : '') + (S.ok ? `<div class="msg ok">${esc(S.ok)}</div>` : '');
@@ -330,6 +348,12 @@ $('#acct').addEventListener('click', async (e) => {
   if (x.dataset.x === 'out') { await sb.signOut(); S.mode = 'login'; return load(); }
   if (x.dataset.x === 'pw') { S.mode = 'reset'; return view(); }
   if (x.dataset.x === 're') { await load(); if (S.me && S.me.status === 'pending') { S.ok = 'هنوز تأیید نشده؛ کمی بعد دوباره سر بزن.'; view(); } return; }
+  if (x.dataset.x === 'dls') {
+    S.busy = true; view();
+    try { location.href = await sb.signedUrl('releases', S.rel.skills_path, 900); S.ok = 'پکیج اسکیل دانلود شد. در Claude به Settings → Capabilities → Skills برو و Upload را بزن.'; }
+    catch (err) { S.err = 'دانلود نشد: ' + err.message; }
+    S.busy = false; return view();
+  }
   if (x.dataset.x === 'dl') {
     S.busy = true; view();
     try { location.href = await sb.signedUrl('releases', S.rel.file_path, 900); S.ok = 'دانلود شروع شد. حالا به Claude بگو «تولکیت رو نصب کن».'; }
@@ -416,10 +440,11 @@ function adminView() {
   }
   if (A.tab === 'releases') {
     h += `<form class="pub" id="pubf"><div class="full"><label for="rf">فایل zip افزونه</label><input id="rf" type="file" accept=".zip,application/zip"></div>
+      <div class="full"><label for="rs">پکیج اسکیل Claude (اختیاری؛ فایل .skill)</label><input id="rs" type="file" accept=".skill,.zip"><div class="meta">اگر اسکیل‌ها را عوض کرده‌ای؛ اگر خالی بماند، پکیج نسخه‌ی قبل می‌ماند.</div></div>
       <div><label for="rv">شماره‌ی نسخه</label><input id="rv" class="ltr" value="${esc(A.version)}" placeholder="0.2.1"></div>
       <div class="full"><label for="rn">تغییرات (هر خط یکی)</label><textarea id="rn">${esc(A.notes)}</textarea></div>
       <div class="full"><button class="btn pri" ${S.busy ? 'disabled' : ''}>انتشار برای همه</button></div></form>`;
-    h += (A.rels || []).map((r) => `<div class="mrow"><div class="who2"><b>نسخه‌ی ${fa(r.version)}</b><div class="meta">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}${(r.notes || []).length ? ' · ' + esc(r.notes.join('، ')) : ''}</div></div></div>`).join('') || '<p class="intro">هنوز نسخه‌ای منتشر نشده.</p>';
+    h += (A.rels || []).map((r) => `<div class="mrow"><div class="who2"><b>نسخه‌ی ${fa(r.version)}</b><div class="meta">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}${r.skills_path ? ' · با پکیج اسکیل' : ''}${(r.notes || []).length ? ' · ' + esc(r.notes.join('، ')) : ''}</div></div></div>`).join('') || '<p class="intro">هنوز نسخه‌ای منتشر نشده.</p>';
   }
   if (A.tab === 'requests') {
     h += (A.reqs || []).map((r) => `<div class="mrow"><div class="who2"><b>${esc(r.title)}</b> <span class="pill ${r.kind === 'bug' ? 'soon' : 'beta'}">${{ tool: 'ابزار جدید', improve: 'بهبود', bug: 'باگ' }[r.kind]}</span>
@@ -440,7 +465,7 @@ $('#admin').addEventListener('click', async (e) => {
   const q = e.target.closest('[data-rq]');
   if (q) { try { await sb.update('requests', 'id=eq.' + q.dataset.id, { status: q.dataset.rq }); } catch (err) { A.err = err.message; } return adminLoad(); }
 });
-$('#admin').addEventListener('change', (e) => { if (e.target.id === 'rf') { A.file = e.target.files[0] || null; const v = A.file && A.file.name.match(/(\d+\.\d+\.\d+)/); if (v && !A.version) { A.version = v[1]; $('#rv').value = v[1]; } } });
+$('#admin').addEventListener('change', (e) => { if (e.target.id === 'rs') { A.skills = e.target.files[0] || null; return; } if (e.target.id === 'rf') { A.file = e.target.files[0] || null; const v = A.file && A.file.name.match(/(\d+\.\d+\.\d+)/); if (v && !A.version) { A.version = v[1]; $('#rv').value = v[1]; } } });
 $('#admin').addEventListener('input', (e) => { if (e.target.id === 'rv') A.version = e.target.value; if (e.target.id === 'rn') A.notes = e.target.value; });
 $('#admin').addEventListener('submit', async (e) => {
   e.preventDefault(); A.err = '';
@@ -450,8 +475,11 @@ $('#admin').addEventListener('submit', async (e) => {
   try {
     const path = `marketers-toolkit-${v}.zip`;
     await sb.upload('releases', path, A.file);
-    await sb.insert('releases', { version: v, notes: A.notes.split('\n').map((x) => x.trim()).filter(Boolean), file_path: path, size_bytes: A.file.size, published_by: S.me.email });
-    A.file = null; A.version = ''; A.notes = '';
+    let skills_path = null, skills_size = null;
+    if (A.skills) { skills_path = `marketers-toolkit-skills-${v}.skill`; await sb.upload('releases', skills_path, A.skills); skills_size = A.skills.size; }
+    else { const prev = (A.rels || [])[0]; if (prev) { skills_path = prev.skills_path || null; skills_size = prev.skills_size || null; } }
+    await sb.insert('releases', { version: v, notes: A.notes.split('\n').map((x) => x.trim()).filter(Boolean), file_path: path, size_bytes: A.file.size, skills_path, skills_size, published_by: S.me.email });
+    A.file = null; A.skills = null; A.version = ''; A.notes = '';
   } catch (err) { A.err = 'انتشار نشد: ' + err.message; }
   S.busy = false; await adminLoad(); load();
 });
