@@ -37,17 +37,30 @@ a{color:var(--acc)}
   <a class="l" href="#install">نصب</a><a class="l" href="#tools">ابزارها</a><a class="l" href="#faq">سؤال‌ها</a></div></header>
 
 <style>
-.hero{background:linear-gradient(180deg,var(--soft) 0%,var(--bg) 100%);color:var(--ink);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:56px}
-.hero h1{font-size:clamp(32px,4.4vw,50px);line-height:1.15;margin:0 0 14px;font-weight:800}
-.hero p.lead{font-size:18px;color:var(--ink2);margin:0 0 24px;max-width:560px}
-.steps3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:600px}
-.steps3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
-.steps3 i{font-style:normal;display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--accs);color:var(--acc);font-weight:800;font-size:13px;margin-bottom:6px}
-.steps3 b{display:block;font-size:15px}
-.steps3 span{font-size:13px;color:var(--ink2);line-height:1.6;display:block}
-@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.steps3{grid-template-columns:minmax(0,1fr)}}
+.hero{background:var(--bg);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(340px,.9fr);grid-template-areas:"pitch card" "demo card";column-gap:56px;row-gap:28px;padding-top:56px;padding-bottom:64px;align-items:start}
+.pitch{grid-area:pitch;padding-top:12px}
+.hero h1{font-size:clamp(30px,3.4vw,42px);line-height:1.3;margin:0 0 14px;font-weight:800;max-width:20ch}
+.hero p.lead{font-size:17px;line-height:1.9;color:var(--ink2);margin:0;max-width:46ch}
+.facts{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;font-size:14px;font-weight:700;color:var(--ink)}
+.facts li{display:flex;align-items:center;gap:6px}
+.facts svg{width:18px;height:18px;stroke:var(--ok);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#acct{grid-area:card;position:sticky;top:84px}
+/* the product in action: a still of the widget */
+.demo{grid-area:demo;justify-self:start;width:100%;max-width:560px;margin:0;border-radius:18px;background:var(--bg);border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(35,37,78,.35);overflow:hidden}
+.demo .bar{display:flex;align-items:center;gap:8px;height:40px;padding:0 14px;background:var(--ink);color:#fff;font-size:13px;font-weight:800}
+.demo .bar i{width:9px;height:9px;border-radius:50%;background:var(--acc)}
+.demo .bar span{flex:1}
+.demo .bar kbd{background:rgba(255,255,255,.12);border:0;color:#fff;font-size:11px}
+.demo .body{padding:16px;display:grid;gap:12px;background:var(--soft)}
+.bub{justify-self:start;max-width:88%;background:var(--acc);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 14px;font-size:14.5px;line-height:1.8}
+.ans{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:8px}
+.ans .k{font-size:12px;font-weight:800;color:var(--ink3)}
+.ans code{display:block;direction:ltr;text-align:left;font:700 13.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--soft);border-radius:8px;padding:7px 10px;overflow-wrap:anywhere}
+.ans .row2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chip{display:inline-block;direction:ltr;font:800 12.5px/1 ui-monospace,Menlo,monospace;padding:6px 10px;border-radius:999px;background:var(--oks);color:var(--ok)}
+.ans .done{font-size:13px;color:var(--ink2)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);grid-template-areas:"pitch" "card" "demo";padding-top:32px}#acct{position:static}.hero h1{max-width:none}}
 .card{background:var(--bg);color:var(--ink);border-radius:16px;padding:24px;box-shadow:0 12px 32px -12px rgba(35,37,78,.18)}
 .card h2{margin:0 0 4px;font-size:21px}
 .card .sub{color:var(--ink2);font-size:14px;margin:0 0 16px}
@@ -94,20 +107,36 @@ input:focus,select:focus{outline:none;border-color:var(--acc);background:var(--b
 .trust{display:flex;gap:6px;align-items:flex-start;font-size:12px;color:var(--ink3);margin:14px 0 0;line-height:1.8}
 .card{border:1px solid var(--line)}
 .card .logo2{display:none}
+.hi{margin:0 0 14px}.hi h2{margin:0;font-size:22px}.hi .who{display:block;font-size:13px}
+.dl .vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dl ul{margin:8px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.8;color:var(--ink2)}
+.dl details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc);margin-top:6px}
+.next{font-size:13.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
+.mini{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.mini a,.mini button{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink2)}
+.mini a:hover,.mini button:hover{color:var(--acc)}
+.mini a:focus-visible,.mini button:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:4px}
 .btn.pri{box-shadow:none}
 
 </style>
 <section class="hero"><div class="wrap">
-  <div>
-    <h1>همه‌ی ابزارهای اجرایی مارکتینگ، کنار پنل‌هایی که هر روز با آن‌ها کار می‌کنی</h1>
-    <p class="lead">وچر، اکشن eCRM، سگمنت، متن کانال، نیمینگ و UTM و لینک‌ساز؛ در یک ویجت کروم که با چت کار می‌کند و روی لاگین خودت در پنل‌ها اجرا می‌شود.</p>
-    <div class="steps3">
-      <div><i>۱</i><b>ثبت‌نام</b><span>با ایمیل دیجی‌کالا یا جیمیل</span></div>
-      <div><i>۲</i><b>تأیید ادمین</b><span>بعد از تأیید، فایل نصب باز می‌شود</span></div>
-      <div><i>۳</i><b>نصب با Claude</b><span>فایل را به Claude بده تا نصب کند</span></div>
-    </div>
+  <div class="pitch">
+    <h1>کارهای تکراری مارکتینگ،<br>با یک جمله</h1>
+    <p class="lead">وچر، جرنی اینترک، سگمنت، لینک و نیمینگ را به زبان خودت بنویس. تولکیت کنار پنل‌هایت می‌سازد و چک می‌کند؛ تا خودت نگویی، چیزی لانچ نمی‌شود.</p>
+    <ul class="facts"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>روی لاگین خودت در پنل‌ها</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>بدون کلید API</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>فقط با تأیید ادمین</li></ul>
   </div>
   <div class="card" id="acct" aria-live="polite"><p class="sub">در حال بارگذاری…</p></div>
+  <figure class="demo" aria-label="نمونه‌ی کار با تولکیت">
+    <div class="bar"><i></i><span>نیمینگ و UTM</span><kbd>⌘ ⇧ K</kbd></div>
+    <div class="body">
+      <div class="bub">اسم اکشن برای جرنی پوش نزدیک به چرن‌ها، کمپین TG، بدون وچر</div>
+      <div class="ans">
+        <span class="k">Action Name</span><code>DK_Churn_TG_(AtRisk)_TG_0_journey_Push_051005</code>
+        <span class="k">UTM</span><code>utm_source=eCRM&amp;utm_medium=push&amp;utm_campaign=TG&amp;utm_term=Churn-nonpaid</code>
+        <div class="row2"><span class="k">تگ اینترک</span><span class="chip">aboutToChurn</span><span class="done">طبق استاندارد تیم، آماده‌ی کپی</span></div>
+      </div>
+    </div>
+  </figure>
 </div></section>
 
 <style>
@@ -137,8 +166,8 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
 .open3 span{color:var(--ink2);font-size:14px}
 </style>
 <section class="b" id="install"><div class="wrap">
-  <h2>چطور کار می‌کند</h2>
-  <p class="intro">دو نوع کار داریم. کارهای سریع داخل خود ابزار انجام می‌شوند. کارهای سنگین را Claude خودت با اسکیل‌های تیم روی پنل‌هایی که لاگینی انجام می‌دهد؛ ابزار فقط درخواست را کامل و استاندارد می‌کند و با یک کلیک به Claude می‌دهد. نه کلید API لازم است و نه هزینه‌ی اضافه.</p>
+  <h2>دو جور کار، یک ابزار</h2>
+  <p class="intro">کارهای کوچک را همان‌جا در ویجت تمام کن. کارهای بزرگ را تولکیت کامل و استاندارد به Claude خودت می‌دهد تا روی پنل‌ها بسازد.</p>
   <div class="ways">
     <div class="way"><span class="tag">داخل ابزار، فوری</span><h3>کارهای سریع</h3>
       <ol class="g">
@@ -153,8 +182,8 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
         <li><b>هیچ چیز بی‌اجازه لانچ نمی‌شود</b><span>همه‌چیز درفت و تست است تا خودت در چت بگویی «لانچ کن».</span></li>
       </ol></div>
   </div>
-  <h2 style="margin-top:44px">نصب (یک بار، حدود ۵ دقیقه)</h2>
-  <p class="intro">پیش‌نیاز: حساب Claude (اپ دسکتاپ یا claude.ai) و افزونه‌ی <b>Claude in Chrome</b> روی کروم. بعد از تأیید ادمین، از کادر بالا دو فایل می‌گیری: افزونه (zip) و پکیج اسکیل.</p>
+  <h2 style="margin-top:48px">نصب</h2>
+  <p class="intro">یک بار، حدود ۵ دقیقه. لازم داری: حساب Claude و افزونه‌ی <b>Claude in Chrome</b>. بعد از تأیید، فایل‌ها در کادر بالای صفحه است.</p>
   <div class="ways">
     <div class="way"><span class="tag">پیشنهادی</span><h3>نصب با Claude</h3>
       <ol class="g">
@@ -218,7 +247,7 @@ textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px sol
 </style>
 <section class="b" id="tools"><div class="wrap">
   <h2>ابزارها</h2>
-  <p class="intro">ابزارهای فعال همین حالا کار می‌کنند؛ «به‌زودی»ها در نسخه‌های بعدی اضافه می‌شوند. ایده یا نیاز تازه را از داخل خود ابزار ثبت کن.</p>
+  <p class="intro">ابزار تازه یا بهبود اسکیلی لازم داری؟ از دکمه‌ی + داخل ویجت ثبتش کن.</p>
   <div class="tools" id="toolgrid"></div>
 </div></section>
 
@@ -260,15 +289,16 @@ const TOOLS = [
   ['متن کانال', 'پیامک، پوش، وب‌پوش، اینباکس و این‌اپ با شمارش پارت و ورینت A/B/C', 'on'],
   ['نیمینگ و UTM', 'Action Name، عنوان وچر، UTM و تگ طبق استاندارد تیم', 'on'],
   ['لینک‌ساز', 'لینک استاندارد دیجی‌کالا با UTM درست', 'on'],
-  ['ساخت PLP در DKMS', 'صفحه‌ی لیست محصول از اکسل یا فیلتر', 'soon'],
-  ['داینامیک لندینگ', 'لندینگ استودیو با ویجت، وچر و تصویر', 'soon'],
-  ['گردونه شانس', 'Lucky Draw با بخش‌ها، احتمال، موجودی و وچر', 'soon'],
+  ['ساخت PLP در DKMS', 'صفحه‌ی لیست محصول از اکسل یا فیلتر؛ اجرا با Claude', 'beta'],
+  ['داینامیک لندینگ', 'لندینگ استودیو با ویجت، وچر و تصویر؛ اجرا با Claude', 'beta'],
+  ['گردونه شانس', 'Lucky Draw با بخش‌ها، احتمال، موجودی و وچر؛ اجرا با Claude', 'beta'],
+  ['کمپین‌بیلدر MI', 'کمپین لیفکتی با Community و Next Purchase؛ اجرا با Claude', 'beta'],
   ['دستیار ساخت میشن', 'میشن‌های دیجی‌کوین، استریک و کوئست', 'soon'],
-  ['QC روزانه‌ی eCRM', 'کنترل کیفی اکشن‌ها، دلیوری، CTR و CPO', 'soon'],
+  ['QC روزانه‌ی eCRM', 'کنترل کیفی اکشن‌ها، دلیوری، CTR و CPO؛ اجرا با Claude', 'beta'],
   ['تحلیلگر بیزنس', 'تارگت و ران‌ریت، اکتیو کاستومر و اقدام امروز', 'soon'],
 ];
 const PL = { on: 'فعال', beta: 'بتا', soon: 'به‌زودی' };
-$('#toolgrid').innerHTML = TOOLS.map(([t, d, s], i) => `<div class="tool ${s}"><div class="tic">${fa(i + 1)}</div><b>${t}</b><span class="pill ${s}">${PL[s]}</span><p>${d}</p></div>`).join('');
+$('#toolgrid').innerHTML = TOOLS.map(([t, d, s], i) => `<div class="tool ${s}"><b>${t}</b><span class="pill ${s}">${PL[s]}</span><p>${d}</p></div>`).join('');
 
 document.addEventListener('click', async (e) => {
   const c = e.target.closest('[data-copy]');
@@ -326,12 +356,16 @@ function view() {
     return;
   }
   const r = S.rel;
-  el.innerHTML = `${steps(3)}<div class="st"><div class="ic a">✓</div><div><h2>سلام ${esc(m.name || m.email.split('@')[0])}</h2><div class="who ltr">${esc(m.email)}</div></div></div>
+  const first = (m.name || m.email.split('@')[0]).split(' ')[0];
+  const notes = (r && r.notes) || [];
+  el.innerHTML = `<div class="hi"><h2>سلام ${esc(first)}</h2><span class="who ltr">${esc(m.email)}</span></div>
     ${msgs()}
-    ${r ? `<div class="dl"><b>نسخه‌ی ${fa(r.version)}</b>${r.size_bytes ? ` <span class="who">· ${fa(Math.round(r.size_bytes / 1024))} KB</span>` : ''}${(r.notes || []).length ? `<ul>${r.notes.slice(0, 5).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>` : ''}</div>
-      <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود افزونه (zip)</button>
-      ${r.skills_path ? `<button class="btn block" style="margin-top:8px" data-x="dls" ${S.busy ? 'disabled' : ''}>دانلود پکیج اسکیل Claude</button>` : ''}` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
-    <div class="row" style="margin-top:10px"><a class="btn" href="#install">راهنمای نصب</a><button class="btn" data-x="pw">تغییر رمز</button><button class="btn" data-x="out">خروج</button></div>`;
+    ${r ? `<div class="dl"><div class="vh"><b>نسخه‌ی ${fa(r.version)}</b><span class="who">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}</span></div>
+        ${notes.length ? `<ul>${notes.slice(0, 2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 2 ? `<details><summary>همه‌ی تغییرات</summary><ul>${notes.slice(2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}` : ''}</div>
+      <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود افزونه</button>
+      ${r.skills_path ? `<button class="btn block" style="margin-top:8px" data-x="dls" ${S.busy ? 'disabled' : ''}>دانلود اسکیل‌های Claude</button>` : ''}
+      <p class="next">بعد از دانلود به Claude بگو: <b>«تولکیت رو نصب کن»</b></p>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
+    <nav class="mini"><a href="#install">راهنمای نصب</a>${m.is_admin ? '<a href="#admin">پنل ادمین</a>' : ''}<button data-x="pw">تغییر رمز</button><button data-x="out">خروج</button></nav>`;
 }
 const msgs = () => (S.err ? `<div class="msg err">${esc(S.err)}</div>` : '') + (S.ok ? `<div class="msg ok">${esc(S.ok)}</div>` : '');
 
