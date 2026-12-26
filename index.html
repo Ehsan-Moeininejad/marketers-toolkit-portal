@@ -111,6 +111,10 @@ input:focus,select:focus{outline:none;border-color:var(--acc);background:var(--b
 .dl .vh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .dl ul{margin:8px 0 0;padding-inline-start:18px;font-size:13.5px;line-height:1.8;color:var(--ink2)}
 .dl details summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--acc);margin-top:6px}
+.say.long span{font-size:13px;line-height:1.9;font-weight:500;white-space:normal}
+.after{margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--oks,#e6f7ee);font-size:13.5px;line-height:1.9;color:var(--ink)}
+.after ol{margin:6px 0 4px;padding-inline-start:18px}.after li{margin:4px 0}
+.lnk{all:unset;cursor:pointer;color:var(--acc);font-weight:800;text-decoration:underline;text-underline-offset:3px}
 .next{font-size:13.5px;color:var(--ink2);margin:10px 0 0;text-align:center}
 .mini{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
 .mini a,.mini button{all:unset;cursor:pointer;font-size:13.5px;font-weight:700;color:var(--ink2)}
@@ -159,7 +163,7 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
 .say span{flex:1}
 .say button{all:unset;cursor:pointer;font-size:13px;color:var(--acc);font-weight:800;padding:4px 8px;border-radius:8px}
 .say button:focus-visible{outline:2px solid var(--acc)}
-.open3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.open3{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
 @media(max-width:760px){.open3{grid-template-columns:minmax(0,1fr)}}
 .open3 div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px}
 .open3 b{display:block;margin-bottom:4px}
@@ -183,25 +187,31 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
       </ol></div>
   </div>
   <h2 style="margin-top:48px">نصب</h2>
-  <p class="intro">یک بار، حدود ۵ دقیقه. لازم داری: حساب Claude و افزونه‌ی <b>Claude in Chrome</b>. بعد از تأیید، فایل‌ها در کادر بالای صفحه است.</p>
+  <p class="intro">یک بار، حدود ۵ دقیقه. لازم داری: کروم، حساب Claude و افزونه‌ی <b>Claude in Chrome</b>. فایل‌ها بعد از تأیید در کادر بالای صفحه است.</p>
   <div class="ways">
-    <div class="way"><span class="tag">پیشنهادی</span><h3>نصب با Claude</h3>
+    <div class="way"><span class="tag">ساده‌ترین</span><h3>بده Claude نصب کند</h3>
       <ol class="g">
-        <li><b>پکیج اسکیل را اضافه کن</b><span>فایل .skill را در Claude از Settings ← Capabilities ← Skills با «Upload» اضافه کن.</span></li>
-        <li><b>به Claude بگو</b><div class="say"><span>تولکیت رو نصب کن</span><button data-copy="تولکیت رو نصب کن">کپی</button></div><span>Claude فایل zip را باز می‌کند و قدم آخر را نشانت می‌دهد.</span></li>
-        <li><b>یک کلیک در کروم</b><span>در <span class="ltr">chrome://extensions</span> «Developer mode» را روشن کن، «Load unpacked» را بزن و پوشه‌ی <span class="ltr" style="font-weight:700">MarketersToolkit</span> را انتخاب کن.</span></li>
+        <li><b>دانلود کن</b><span>«دانلود افزونه» را بزن؛ فایل در Downloads می‌نشیند. بازش نکن.</span></li>
+        <li><b>این متن را به Claude بده</b><div class="say long"><span>Marketer's Toolkit را برایم نصب کن: تازه‌ترین فایل marketers-toolkit-*.zip در پوشه‌ی Downloads است. بازش کن و پوشه‌ی MarketersToolkit را (همان که manifest.json مستقیم داخلش است) در Documents بگذار؛ اگر از قبل هست، جایگزینش کن. بعد کوتاه و قدم‌به‌قدم بگو در chrome://extensions چه بزنم: Developer mode، Load unpacked، انتخاب همین پوشه و سنجاق کردن. اگر به Downloads یا Documents دسترسی نداری، اول بگو چطور پوشه را در اختیارت بگذارم.</span><button data-copy="Marketer's Toolkit را برایم نصب کن: تازه‌ترین فایل marketers-toolkit-*.zip در پوشه‌ی Downloads است. بازش کن و پوشه‌ی MarketersToolkit را (همان که manifest.json مستقیم داخلش است) در Documents بگذار؛ اگر از قبل هست، جایگزینش کن. بعد کوتاه و قدم‌به‌قدم بگو در chrome://extensions چه بزنم: Developer mode، Load unpacked، انتخاب همین پوشه و سنجاق کردن. اگر به Downloads یا Documents دسترسی نداری، اول بگو چطور پوشه را در اختیارت بگذارم.">کپی</button></div><span>در اپ دسکتاپ Claude اگر پرسید، پوشه‌ی Downloads را با «Add folder» در اختیارش بگذار.</span></li>
+        <li><b>دو کلیک آخر با خودت</b><span>کروم اجازه نمی‌دهد کسی جز خودت «Developer mode» و «Load unpacked» را بزند؛ Claude دقیقاً می‌گوید کجا.</span></li>
       </ol></div>
-    <div class="way"><h3>نصب دستی</h3>
+    <div class="way"><span class="tag">خودت</span><h3>سه قدم دستی</h3>
       <ol class="g">
-        <li><b>افزونه</b><span>zip را باز کن؛ در <span class="ltr">chrome://extensions</span> با «Load unpacked» پوشه را انتخاب کن و Toolkit را از آیکون پازل سنجاق کن.</span></li>
-        <li><b>اسکیل</b><span>فایل .skill را در Claude ← Settings ← Capabilities ← Skills آپلود کن.</span></li>
-        <li><b>ورود</b><span>در افزونه با همین ایمیل و رمز وارد شو.</span></li>
+        <li><b>باز کن</b><span>روی فایل دانلودشده دوبار کلیک کن؛ یک پوشه به اسم <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> ساخته می‌شود. آن را به Documents ببر.</span></li>
+        <li><b>به کروم اضافه کن</b><span>این نشانی را در کروم باز کن:</span><div class="say"><span class="ltr">chrome://extensions</span><button data-copy="chrome://extensions">کپی</button></div><span>بالا سمت راست «Developer mode» را روشن کن، «Load unpacked» را بزن و پوشه‌ی <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> را انتخاب کن.</span></li>
+        <li><b>سنجاق کن و وارد شو</b><span>از آیکون پازل کروم، Toolkit را سنجاق کن و با ایمیل و رمز همین پورتال وارد شو. حالا با <span class="ltr" style="font-weight:800;color:var(--ink)">⌘/Ctrl + Shift + K</span> روی هر صفحه بازش کن.</span></li>
       </ol></div>
+  </div>
+  <div class="ways" style="margin-top:14px">
+    <div class="way"><h3>اسکیل‌ها را به Claude بده</h3>
+      <ol class="g"><li><b>دانلود اسکیل‌های Claude</b><span>از کادر بالای صفحه.</span></li><li><b>آپلود در Claude</b><span>Settings ← Capabilities ← Skills ← Upload skill، و همان فایل را انتخاب کن.</span></li></ol></div>
+    <div class="way"><h3>نسخه‌ی جدید که آمد</h3>
+      <ol class="g"><li><b>به Claude بگو</b><div class="say"><span>تولکیت رو آپدیت کن</span><button data-copy="تولکیت رو آپدیت کن">کپی</button></div></li><li><b>یا خودت</b><span>zip جدید را باز کن، پوشه‌ی MarketersToolkit قبلی را با آن جایگزین کن و در chrome://extensions روی ↻ افزونه بزن.</span></li></ol></div>
   </div>
   <div class="open3">
     <div><b>کلید میانبر</b><span>روی هر صفحه <kbd>Ctrl + Shift + K</kbd> (در مک <kbd>⌘ + Shift + K</kbd>) ویجت را باز و بسته می‌کند.</span></div>
     <div><b>با یک جمله به Claude</b><div class="say"><span>تولکیت رو بیار بالا</span><button data-copy="تولکیت رو بیار بالا">کپی</button></div></div>
-    <div><b>آپدیت</b><span>نسخه‌ی جدید که بیاید نوتیف کروم و برچسب «new» می‌بینی. به Claude بگو «تولکیت رو آپدیت کن»؛ اگر پکیج اسکیل هم عوض شده، دوباره آپلودش کن.</span></div>
+
   </div>
 </div></section>
 
@@ -278,6 +288,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fa = (s) => String(s).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const TEAMS = ['ECRM', 'Engagement', 'Ads', 'Affiliate', 'Social', 'Partnership', 'Growth', 'SalesMarketing', 'Other'];
+const INSTALL_PROMPT = "Marketer's Toolkit را برایم نصب کن: تازه‌ترین فایل marketers-toolkit-*.zip در پوشه‌ی Downloads است. بازش کن و پوشه‌ی MarketersToolkit را (همان که manifest.json مستقیم داخلش است) در Documents بگذار؛ اگر از قبل هست، جایگزینش کن. بعد کوتاه و قدم‌به‌قدم بگو در chrome://extensions چه بزنم: Developer mode، Load unpacked، انتخاب همین پوشه و سنجاق کردن. اگر به Downloads یا Documents دسترسی نداری، اول بگو چطور پوشه را در اختیارت بگذارم.";
 const DEPTS = ['Marketing', 'Commercial', 'Product', 'Data & Tech', 'Other'];
 const KIND_LAB = { tool: 'ابزار جدید', improve: 'بهبود ابزار', bug: 'باگ', skill: 'بهبود اسکیل' };
 const S = { mode: 'login', me: null, rel: null, busy: false, err: '', ok: '', email: '', name: '', team: 'ECRM', dept: 'Marketing' };
@@ -302,7 +313,7 @@ $('#toolgrid').innerHTML = TOOLS.map(([t, d, s], i) => `<div class="tool ${s}"><
 
 document.addEventListener('click', async (e) => {
   const c = e.target.closest('[data-copy]');
-  if (c) { try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'کپی شد'; setTimeout(() => (c.textContent = 'کپی'), 1400); } catch (x) {} }
+  if (c) { const was = c.textContent; try { await navigator.clipboard.writeText(c.dataset.copy); c.textContent = 'کپی شد'; setTimeout(() => (c.textContent = was), 1400); } catch (x) {} }
 });
 
 
@@ -314,7 +325,7 @@ const trust = `<p class="trust"><span aria-hidden="true">🔒</span><span>رمز
 function view() {
   const el = $('#acct');
   if (S.mode === 'code') {
-    el.innerHTML = `<h2>کد را وارد کن</h2><p class="sub">یک کد ۶ رقمی به <b class="ltr">${esc(S.email)}</b> فرستادیم (اگر نیست، پوشه‌ی Spam را هم ببین). کد و رمز جدید را بنویس.</p>${msgs()}
+    el.innerHTML = `<h2>کد را وارد کن</h2><p class="sub">یک کد ۶ رقمی به <span class="ltr" style="font-weight:800;color:var(--ink)">${esc(S.email)}</span> فرستادیم (اگر نیست، پوشه‌ی Spam را هم ببین). کد و رمز جدید را بنویس.</p>${msgs()}
       <form id="fm" novalidate><div class="f"><label for="cd">کد ۶ رقمی</label><div class="ifl">${ic('mail')}<input id="cd" class="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:4px;font-weight:700"></div></div>
       <div class="f"><label for="p1">رمز جدید</label><div class="ifl">${ic('lock')}<input id="p1" type="password" class="ltr pw" autocomplete="new-password" placeholder="دست‌کم ۸ کاراکتر"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>
       <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز و ورود</button></form>
@@ -364,7 +375,10 @@ function view() {
         ${notes.length ? `<ul>${notes.slice(0, 2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 2 ? `<details><summary>همه‌ی تغییرات</summary><ul>${notes.slice(2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}` : ''}</div>
       <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود افزونه</button>
       ${r.skills_path ? `<button class="btn block" style="margin-top:8px" data-x="dls" ${S.busy ? 'disabled' : ''}>دانلود اسکیل‌های Claude</button>` : ''}
-      <p class="next">بعد از دانلود به Claude بگو: <b>«تولکیت رو نصب کن»</b></p>` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
+      ${S.after ? `<div class="after"><b>دانلود شد؛ حالا یکی از این دو:</b>
+        <ol><li>به Claude بده نصب کند: <button class="lnk" data-copy="${esc(INSTALL_PROMPT)}">کپی متن نصب برای Claude</button></li>
+        <li>یا خودت: فایل را دوبار کلیک کن ← پوشه‌ی <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> را به Documents ببر ← در <span class="ltr" style="font-weight:800;color:var(--ink)">chrome://extensions</span> «Developer mode» را روشن کن ← «Load unpacked» ← همان پوشه.</li></ol>
+        <a href="#install" class="lnk">راهنمای تصویری نصب</a></div>` : `<p class="next">دانلود که شد، نصبش را به Claude بسپار یا سه قدم دستی را برو.</p>`}` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
     <nav class="mini"><a href="#install">راهنمای نصب</a>${m.is_admin ? '<a href="#admin">پنل ادمین</a>' : ''}<button data-x="pw">تغییر رمز</button><button data-x="out">خروج</button></nav>`;
 }
 const msgs = () => (S.err ? `<div class="msg err">${esc(S.err)}</div>` : '') + (S.ok ? `<div class="msg ok">${esc(S.ok)}</div>` : '');
@@ -393,7 +407,7 @@ $('#acct').addEventListener('click', async (e) => {
   }
   if (x.dataset.x === 'dl') {
     S.busy = true; view();
-    try { location.href = await sb.signedUrl('releases', S.rel.file_path, 900); S.ok = 'دانلود شروع شد. حالا به Claude بگو «تولکیت رو نصب کن».'; }
+    try { location.href = await sb.signedUrl('releases', S.rel.file_path, 900); S.ok = ''; S.after = true; }
     catch (err) { S.err = 'دانلود نشد: ' + err.message; }
     S.busy = false; view();
   }
@@ -405,7 +419,7 @@ $('#acct').addEventListener('submit', async (e) => {
   S.err = S.ok = '';
   const pw = ($('#pw') || $('#p1') || {}).value || '';
   if (S.mode === 'code') {
-    el.innerHTML = `<h2>کد را وارد کن</h2><p class="sub">یک کد ۶ رقمی به <b class="ltr">${esc(S.email)}</b> فرستادیم (اگر نیست، پوشه‌ی Spam را هم ببین). کد و رمز جدید را بنویس.</p>${msgs()}
+    el.innerHTML = `<h2>کد را وارد کن</h2><p class="sub">یک کد ۶ رقمی به <span class="ltr" style="font-weight:800;color:var(--ink)">${esc(S.email)}</span> فرستادیم (اگر نیست، پوشه‌ی Spam را هم ببین). کد و رمز جدید را بنویس.</p>${msgs()}
       <form id="fm" novalidate><div class="f"><label for="cd">کد ۶ رقمی</label><div class="ifl">${ic('mail')}<input id="cd" class="ltr" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456" style="letter-spacing:4px;font-weight:700"></div></div>
       <div class="f"><label for="p1">رمز جدید</label><div class="ifl">${ic('lock')}<input id="p1" type="password" class="ltr pw" autocomplete="new-password" placeholder="دست‌کم ۸ کاراکتر"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>
       <button class="btn pri block" ${S.busy ? 'disabled' : ''}>ذخیره‌ی رمز و ورود</button></form>
