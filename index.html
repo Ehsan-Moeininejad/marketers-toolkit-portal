@@ -249,7 +249,9 @@ const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fa = (s) => String(s).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const TEAMS = ['ECRM', 'Engagement', 'Ads', 'Affiliate', 'Social', 'Partnership', 'Growth', 'SalesMarketing', 'Other'];
-const S = { mode: 'login', me: null, rel: null, busy: false, err: '', ok: '', email: '', name: '', team: 'ECRM' };
+const DEPTS = ['Marketing', 'Commercial', 'Product', 'Data & Tech', 'Other'];
+const KIND_LAB = { tool: 'ابزار جدید', improve: 'بهبود ابزار', bug: 'باگ', skill: 'بهبود اسکیل' };
+const S = { mode: 'login', me: null, rel: null, busy: false, err: '', ok: '', email: '', name: '', team: 'ECRM', dept: 'Marketing' };
 
 const TOOLS = [
   ['ساخت وچر', 'وچر پرومو، سریال یا پرنت جرنی با نیمینگ استاندارد، چک کامل و فایل کدها', 'on'],
@@ -302,6 +304,7 @@ function view() {
       ${msgs()}
       <form id="fm" novalidate>
         ${up ? `<div class="f"><label for="nm">نام و نام خانوادگی</label><div class="ifl">${ic('user')}<input id="nm" autocomplete="name" value="${esc(S.name)}" placeholder="مثلاً سارا رضایی"></div></div>
+        <div class="f"><label for="dp">دپارتمان</label><div class="ifl">${ic('team')}<select id="dp">${DEPTS.map((t) => `<option ${S.dept === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>
         <div class="f"><label for="tm">تیم</label><div class="ifl">${ic('team')}<select id="tm">${TEAMS.map((t) => `<option ${S.team === t ? 'selected' : ''}>${t}</option>`).join('')}</select></div></div>` : ''}
         <div class="f"><label for="em">ایمیل</label><div class="ifl">${ic('mail')}<input id="em" type="email" class="ltr" autocomplete="email" value="${esc(S.email)}" placeholder="name@digikala.com"></div></div>
         ${fg ? '' : `<div class="f"><label for="pw">رمز</label><div class="ifl">${ic('lock')}<input id="pw" type="password" class="ltr pw" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="${up ? 'دست‌کم ۸ کاراکتر' : '••••••••'}"><button type="button" class="eye" data-eye aria-label="نمایش رمز"><svg viewBox="0 0 24 24">${SVG.eye}</svg></button></div></div>`}
@@ -362,7 +365,7 @@ $('#acct').addEventListener('click', async (e) => {
   }
 });
 $('#acct').addEventListener('input', (e) => { if (e.target.id === 'em') S.email = e.target.value; if (e.target.id === 'nm') S.name = e.target.value; });
-$('#acct').addEventListener('change', (e) => { if (e.target.id === 'tm') S.team = e.target.value; });
+$('#acct').addEventListener('change', (e) => { if (e.target.id === 'tm') S.team = e.target.value; if (e.target.id === 'dp') S.dept = e.target.value; });
 $('#acct').addEventListener('submit', async (e) => {
   e.preventDefault(); if (S.busy) return;
   S.err = S.ok = '';
@@ -397,7 +400,7 @@ $('#acct').addEventListener('submit', async (e) => {
   try {
     if (S.mode === 'forgot') { await sb.resetPassword(S.email, location.origin + location.pathname); S.mode = 'code'; }
     else if (S.mode === 'signup') {
-      const ss = await sb.signUp(S.email, pw, { name: S.name.trim(), team: S.team });
+      const ss = await sb.signUp(S.email, pw, { name: S.name.trim(), team: S.team, title: S.dept });
       if (!ss) { S.mode = 'login'; S.ok = 'ثبت شد. لینک تأیید به ایمیلت رفت؛ رویش بزن تا درخواستت برای ادمین برود.'; }
       else { S.busy = false; return load(); }
     } else { await sb.signIn(S.email, pw); S.busy = false; return load(); }
@@ -433,7 +436,7 @@ function adminView() {
     h += `<div class="adm-tabs">${f('pending', 'در انتظار')}${f('approved', 'تأییدشده')}${f('revoked', 'قطع‌شده')}${f('all', 'همه')}</div>`;
     const list = (A.members || []).filter((m) => A.filter === 'all' || m.status === A.filter);
     h += list.length ? list.map((m) => `<div class="mrow"><div class="who2"><b>${esc(m.name || '—')}</b> <span class="pill ${m.status === 'approved' ? 'on' : m.status === 'pending' ? 'beta' : 'soon'}">${ST[m.status]}</span>${m.is_admin ? ' <span class="pill on">ادمین</span>' : ''}
-        <div class="meta"><span class="ltr">${esc(m.email)}</span> · ${esc(m.team || '')} · ثبت‌نام ${ago(m.created_at)} · آخرین استفاده ${ago(m.last_seen)}${m.version ? ' · نسخه‌ی ' + fa(m.version) : ''}</div></div>
+        <div class="meta"><span class="ltr">${esc(m.email)}</span> · ${esc([m.title, m.team].filter(Boolean).join(' · '))} · ثبت‌نام ${ago(m.created_at)} · آخرین استفاده ${ago(m.last_seen)}${m.version ? ' · نسخه‌ی ' + fa(m.version) : ''}</div></div>
       <div class="acts">${m.status !== 'approved' ? `<button class="btn pri" data-mo="approve" data-id="${m.id}">تأیید</button>` : ''}
         ${m.status !== 'revoked' && m.id !== S.me.id ? `<button class="btn" data-mo="revoke" data-id="${m.id}">${m.status === 'pending' ? 'رد' : 'قطع دسترسی'}</button>` : ''}
         ${m.status === 'approved' && m.id !== S.me.id ? `<button class="btn" data-mo="${m.is_admin ? 'unadmin' : 'admin'}" data-id="${m.id}">${m.is_admin ? 'برداشتن ادمین' : 'ادمین کن'}</button>` : ''}</div></div>`).join('') : '<p class="intro">کسی در این فهرست نیست.</p>';
@@ -447,8 +450,8 @@ function adminView() {
     h += (A.rels || []).map((r) => `<div class="mrow"><div class="who2"><b>نسخه‌ی ${fa(r.version)}</b><div class="meta">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}${r.skills_path ? ' · با پکیج اسکیل' : ''}${(r.notes || []).length ? ' · ' + esc(r.notes.join('، ')) : ''}</div></div></div>`).join('') || '<p class="intro">هنوز نسخه‌ای منتشر نشده.</p>';
   }
   if (A.tab === 'requests') {
-    h += (A.reqs || []).map((r) => `<div class="mrow"><div class="who2"><b>${esc(r.title)}</b> <span class="pill ${r.kind === 'bug' ? 'soon' : 'beta'}">${{ tool: 'ابزار جدید', improve: 'بهبود', bug: 'باگ' }[r.kind]}</span>
-        <div class="meta"><span class="ltr">${esc(r.email || '')}</span> · ${ago(r.created_at)}${r.tool ? ' · ' + esc(r.tool) : ''}</div><details><summary class="meta">متن</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(r.body || '')}</p></details></div>
+    h += (A.reqs || []).map((r) => `<div class="mrow"><div class="who2"><b>${esc(r.title)}</b> <span class="pill ${r.kind === 'bug' ? 'soon' : 'beta'}">${KIND_LAB[r.kind] || r.kind}</span>
+        <div class="meta"><span class="ltr">${esc(r.email || '')}</span> · ${ago(r.created_at)}${r.tool ? ' · ' + esc(r.tool) : ''}</div><details><summary class="meta">متن</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(r.body || '')}</p></details>${r.file_path ? `<div class="acts" style="margin-top:6px"><button class="btn" data-pf="dl" data-id="${r.id}">فایل ${esc(r.file_name || '.md')}</button><button class="btn pri" data-pf="review" data-id="${r.id}">ریویو در Claude</button></div>` : ''}</div>
       <div class="acts">${Object.entries(RQ).map(([v, l]) => `<button class="btn ${r.status === v ? 'pri' : ''}" data-rq="${v}" data-id="${r.id}">${l}</button>`).join('')}</div></div>`).join('') || '<p class="intro">درخواستی نیست.</p>';
   }
   $('#admbody').innerHTML = h;
@@ -461,6 +464,19 @@ $('#admin').addEventListener('click', async (e) => {
     const patch = { approve: { status: 'approved', approved_at: new Date().toISOString(), approved_by: S.me.email }, revoke: { status: 'revoked' }, admin: { is_admin: true }, unadmin: { is_admin: false } }[m.dataset.mo];
     m.disabled = true; try { await sb.update('profiles', 'id=eq.' + m.dataset.id, patch); A.err = ''; } catch (err) { A.err = err.message; }
     return adminLoad();
+  }
+  const pf = e.target.closest('[data-pf]');
+  if (pf) {
+    const r = (A.reqs || []).find((x) => String(x.id) === pf.dataset.id); if (!r) return;
+    try {
+      const url = await sb.signedUrl('proposals', r.file_path, 300);
+      if (pf.dataset.pf === 'dl') { window.open(url, '_blank', 'noopener'); return; }
+      const md = await (await fetch(url)).text();
+      const q = `با اسکیل toolkit-release و اسکیل‌های تیم، این پیشنهاد بهبود اسکیل «${r.tool}» از طرف ${r.email} را ریویو کن. فقط بررسی کن و هنوز چیزی را عوض یا منتشر نکن: بگو با کدام بخش اسکیل فعلی تداخل دارد، درست است یا نه، و متن نهایی پیشنهادی‌ات را بده تا من تأیید کنم.\n\nعنوان: ${r.title}\n\n--- فایل ${r.file_name} ---\n${md}`;
+      window.open('https://claude.ai/new?q=' + encodeURIComponent(q.length > 6000 ? q.slice(0, 6000) + '\n…(ادامه در فایل؛ فایل را هم ضمیمه کن)' : q), '_blank', 'noopener');
+      if (r.status === 'open') { await sb.update('requests', 'id=eq.' + r.id, { status: 'planned' }); adminLoad(); }
+    } catch (err) { A.err = err.message; adminView(); }
+    return;
   }
   const q = e.target.closest('[data-rq]');
   if (q) { try { await sb.update('requests', 'id=eq.' + q.dataset.id, { status: q.dataset.rq }); } catch (err) { A.err = err.message; } return adminLoad(); }
