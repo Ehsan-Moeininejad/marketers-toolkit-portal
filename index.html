@@ -291,7 +291,9 @@ const fa = (s) => String(s).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
 const TEAMS = ['ECRM', 'Engagement', 'Ads', 'Affiliate', 'Social', 'Partnership', 'Growth', 'SalesMarketing', 'Other'];
 const INSTALL_PROMPT = "Marketer's Toolkit را برایم نصب کن: تازه‌ترین فایل marketers-toolkit-*.zip در پوشه‌ی Downloads است. بازش کن و پوشه‌ی MarketersToolkit را (همان که manifest.json مستقیم داخلش است) در Documents بگذار؛ اگر از قبل هست، جایگزینش کن. بعد کوتاه و قدم‌به‌قدم بگو در chrome://extensions چه بزنم: Developer mode، Load unpacked، انتخاب همین پوشه و سنجاق کردن. اگر به Downloads یا Documents دسترسی نداری، اول بگو چطور پوشه را در اختیارت بگذارم.";
 const DEPTS = ['Marketing', 'Commercial', 'Product', 'Data & Tech', 'Other'];
-const KIND_LAB = { tool: 'ابزار جدید', improve: 'بهبود ابزار', bug: 'باگ', skill: 'بهبود اسکیل' };
+const KIND_LAB = { tool: 'ابزار جدید', improve: 'بهبود ابزار', bug: 'باگ', skill: 'بهبود اسکیل', devupdate: 'نسخه‌ی توسعه‌دهنده' };
+const DEVSK = [['ecrm-voucher-builder', 'وچرساز'], ['ecrm-action-builder', 'اکشن‌ساز'], ['ecrm-segment-builder', 'سگمنت‌ساز'], ['ecrm-link-builder', 'لینک‌ساز'], ['ecrm-lucky-draw-builder', 'گردونه‌ساز'], ['ecrm-qc', 'QC روزانه'], ['mi-campaign-builder', 'کمپین‌بیلدر'], ['supercoin-missions', 'ماموریت‌های دیجی‌کوین']];
+const skN = (v) => (DEVSK.find(([k]) => k === v) || [v, v])[1];
 const S = { mode: 'login', me: null, rel: null, busy: false, err: '', ok: '', email: '', name: '', team: 'ECRM', dept: 'Marketing' };
 
 const TOOLS = [
@@ -462,7 +464,7 @@ $('#acct').addEventListener('submit', async (e) => {
 const A = { tab: 'members', members: null, reqs: null, rels: null, filter: 'pending', file: null, version: '', notes: '' };
 const ago = (iso) => { if (!iso) return '—'; const d = (Date.now() - new Date(iso)) / 6e4; return d < 2 ? 'همین الان' : d < 60 ? fa(Math.round(d)) + ' دقیقه پیش' : d < 1440 ? fa(Math.round(d / 60)) + ' ساعت پیش' : fa(Math.round(d / 1440)) + ' روز پیش'; };
 const ST = { pending: 'در انتظار', approved: 'تأییدشده', revoked: 'قطع‌شده' };
-const RQ = { open: 'ثبت شده', planned: 'در برنامه', done: 'انجام شد', declined: 'رد شد' };
+const RQ = { open: 'ثبت شده', planned: 'در برنامه', assigned: 'پیش توسعه‌دهنده', review: 'آماده‌ی تأیید', done: 'انجام شد', declined: 'رد شد' };
 async function adminLoad() {
   const sec = $('#admin');
   if (!(S.me && S.me.is_admin)) { sec.classList.remove('on'); return; }
@@ -476,7 +478,7 @@ async function adminLoad() {
 }
 function adminView() {
   const pend = (A.members || []).filter((m) => m.status === 'pending').length;
-  const openR = (A.reqs || []).filter((r) => r.status === 'open').length;
+  const openR = (A.reqs || []).filter((r) => (r.status === 'open' || r.status === 'review')).length;
   const t = (id, l, n) => `<button data-at="${id}" aria-pressed="${A.tab === id}">${l}${n ? `<span class="cnt">${fa(n)}</span>` : ''}</button>`;
   $('#admtabs').innerHTML = t('members', 'اعضا', pend) + t('releases', 'انتشار نسخه') + t('requests', 'درخواست‌ها', openR);
   let h = A.err ? `<div class="msg err">${esc(A.err)}</div>` : '';
@@ -488,7 +490,8 @@ function adminView() {
         <div class="meta"><span class="ltr">${esc(m.email)}</span> · ${esc([m.title, m.team].filter(Boolean).join(' · '))} · ثبت‌نام ${ago(m.created_at)} · آخرین استفاده ${ago(m.last_seen)}${m.version ? ' · نسخه‌ی ' + fa(m.version) : ''}</div></div>
       <div class="acts">${m.status !== 'approved' ? `<button class="btn pri" data-mo="approve" data-id="${m.id}">تأیید</button>` : ''}
         ${m.status !== 'revoked' && m.id !== S.me.id ? `<button class="btn" data-mo="revoke" data-id="${m.id}">${m.status === 'pending' ? 'رد' : 'قطع دسترسی'}</button>` : ''}
-        ${m.status === 'approved' && m.id !== S.me.id ? `<button class="btn" data-mo="${m.is_admin ? 'unadmin' : 'admin'}" data-id="${m.id}">${m.is_admin ? 'برداشتن ادمین' : 'ادمین کن'}</button>` : ''}</div></div>`).join('') : '<p class="intro">کسی در این فهرست نیست.</p>';
+        ${m.status === 'approved' && m.id !== S.me.id ? `<button class="btn" data-mo="${m.is_admin ? 'unadmin' : 'admin'}" data-id="${m.id}">${m.is_admin ? 'برداشتن ادمین' : 'ادمین کن'}</button>` : ''}</div>
+      ${m.status === 'approved' ? `<details style="width:100%"><summary class="meta">توسعه‌دهنده‌ی اسکیل${(m.dev_skills || []).length ? ': ' + esc(m.dev_skills.map(skN).join('، ')) : ' (هیچ)'}</summary><div class="acts" style="margin-top:6px">${DEVSK.map(([v, l]) => `<button class="btn ${(m.dev_skills || []).includes(v) ? 'pri' : ''}" data-dv="${v}" data-id="${m.id}">${l}</button>`).join('')}</div><div class="meta">نسخه‌ی جدید همان اسکیل را مستقیم می‌فرستد و پیشنهاد دیگران را می‌توانی به او ارجاع بدهی؛ اعمال و انتشار با تأیید توست.</div></details>` : ''}</div>`).join('') : '<p class="intro">کسی در این فهرست نیست.</p>';
   }
   if (A.tab === 'releases') {
     h += `<form class="pub" id="pubf"><div class="full"><label for="rf">فایل zip افزونه</label><input id="rf" type="file" accept=".zip,application/zip"></div>
@@ -501,6 +504,8 @@ function adminView() {
   if (A.tab === 'requests') {
     h += (A.reqs || []).map((r) => `<div class="mrow"><div class="who2"><b>${esc(r.title)}</b> <span class="pill ${r.kind === 'bug' ? 'soon' : 'beta'}">${KIND_LAB[r.kind] || r.kind}</span>
         <div class="meta"><span class="ltr">${esc(r.email || '')}</span> · ${ago(r.created_at)}${r.tool ? ' · ' + esc(r.tool) : ''}</div><details><summary class="meta">متن</summary><p style="white-space:pre-wrap;margin:6px 0 0">${esc(r.body || '')}</p></details>${r.file_path ? `<div class="acts" style="margin-top:6px"><button class="btn" data-pf="dl" data-id="${r.id}">فایل ${esc(r.file_name || '.md')}</button><button class="btn pri" data-pf="review" data-id="${r.id}">ریویو در Claude</button></div>` : ''}</div>
+      ${r.kind === 'devupdate' ? `<div class="meta">${r.file_kind === 'md' ? 'فایل تغییرات (.md)' : 'کل اسکیل (.skill/.zip)'}${r.parent_id ? ' · پاسخ به #' + fa(r.parent_id) : ''}</div>` : ''}
+      ${r.kind === 'skill' ? (() => { const devs = (A.members || []).filter((m) => m.status === 'approved' && (m.dev_skills || []).includes(r.tool)); const who = r.assignee && (A.members || []).find((m) => m.id === r.assignee); return `${who ? `<div class="meta">ارجاع به ${esc(who.name || who.email)}${r.dev_note ? ' · ' + esc(r.dev_note) : ''}</div>` : ''}${devs.length ? `<div class="acts" style="margin-top:6px"><select data-asgsel="${r.id}">${devs.map((m) => `<option value="${m.id}" ${r.assignee === m.id ? 'selected' : ''}>${esc(m.name || m.email)}</option>`).join('')}</select><button class="btn" data-asg="${r.id}">ارجاع به توسعه‌دهنده</button></div>` : '<div class="meta">این اسکیل توسعه‌دهنده ندارد.</div>'}`; })() : ''}
       <div class="acts">${Object.entries(RQ).map(([v, l]) => `<button class="btn ${r.status === v ? 'pri' : ''}" data-rq="${v}" data-id="${r.id}">${l}</button>`).join('')}</div></div>`).join('') || '<p class="intro">درخواستی نیست.</p>';
   }
   $('#admbody').innerHTML = h;
@@ -514,12 +519,17 @@ $('#admin').addEventListener('click', async (e) => {
     m.disabled = true; try { await sb.update('profiles', 'id=eq.' + m.dataset.id, patch); A.err = ''; } catch (err) { A.err = err.message; }
     return adminLoad();
   }
+  const dv = e.target.closest('[data-dv]');
+  if (dv) { const mm = (A.members || []).find((x) => x.id === dv.dataset.id); if (!mm) return; const cur = new Set(mm.dev_skills || []); cur.has(dv.dataset.dv) ? cur.delete(dv.dataset.dv) : cur.add(dv.dataset.dv); try { await sb.update('profiles', 'id=eq.' + mm.id, { dev_skills: [...cur] }); mm.dev_skills = [...cur]; A.err = ''; } catch (err) { A.err = err.message; } return adminView(); }
+  const asg = e.target.closest('[data-asg]');
+  if (asg) { const sel = document.querySelector(`[data-asgsel="${asg.dataset.asg}"]`); try { await sb.update('requests', 'id=eq.' + asg.dataset.asg, { assignee: sel.value, status: 'assigned' }); A.err = ''; } catch (err) { A.err = err.message; } return adminLoad(); }
   const pf = e.target.closest('[data-pf]');
   if (pf) {
     const r = (A.reqs || []).find((x) => String(x.id) === pf.dataset.id); if (!r) return;
     try {
       const url = await sb.signedUrl('proposals', r.file_path, 300);
       if (pf.dataset.pf === 'dl') { window.open(url, '_blank', 'noopener'); return; }
+      if (r.kind === 'devupdate' && r.file_kind !== 'md') { window.open(url, '_blank', 'noopener'); const q2 = `با اسکیل toolkit-release: نسخه‌ی جدید اسکیل «${skN(r.tool)}» (${r.tool}) را توسعه‌دهنده‌ی آن (${r.email}) فرستاده؛ فایل ${r.file_name} الان دانلود شد. آن را با tools/${r.tool} فعلی پکیج مقایسه کن، فهرست تغییرات و هر ریسکی را بگو و تا من «اوکی» نگفته‌ام چیزی را اعمال یا منتشر نکن.\n\nعنوان: ${r.title}\n${r.body || ''}`; window.open('https://claude.ai/new?q=' + encodeURIComponent(q2), '_blank', 'noopener'); return; }
       const md = await (await fetch(url)).text();
       const q = `با اسکیل toolkit-release و اسکیل‌های تیم، این پیشنهاد بهبود اسکیل «${r.tool}» از طرف ${r.email} را ریویو کن. فقط بررسی کن و هنوز چیزی را عوض یا منتشر نکن: بگو با کدام بخش اسکیل فعلی تداخل دارد، درست است یا نه، و متن نهایی پیشنهادی‌ات را بده تا من تأیید کنم.\n\nعنوان: ${r.title}\n\n--- فایل ${r.file_name} ---\n${md}`;
       window.open('https://claude.ai/new?q=' + encodeURIComponent(q.length > 6000 ? q.slice(0, 6000) + '\n…(ادامه در فایل؛ فایل را هم ضمیمه کن)' : q), '_blank', 'noopener');
