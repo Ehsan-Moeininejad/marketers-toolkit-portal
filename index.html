@@ -380,6 +380,10 @@ function view() {
     ${r ? `<div class="dl"><div class="vh"><b>نسخه‌ی ${fa(r.version)}</b><span class="who">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}</span></div>
         ${notes.length ? `<ul>${notes.slice(0, 2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 2 ? `<details><summary>همه‌ی تغییرات</summary><ul>${notes.slice(2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}` : ''}</div>
       <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود افزونه</button>
+      <details style="margin-top:10px"><summary><b>آپدیت خودکار (یک بار نصب، بعد هر روز خودش آپدیت می‌شود)</b></summary>
+        <div class="meta" style="line-height:1.9;margin-top:6px"><b>ویندوز:</b> فایل zip را Extract All کن، در پوشه‌ی MarketersToolkit\\updater روی <b>install-windows.cmd</b> دو بار کلیک کن (اگر ویندوز هشدار داد: More info ← Run anyway) و پیامش را دنبال کن.<br>
+        <b>مک:</b> zip را باز کن و در Terminal بزن: <span class="ltr">bash ~/Downloads/MarketersToolkit/updater/install-mac.sh</span><br>
+        بعد در chrome://extensions تولکیت قبلی را Remove و پوشه‌ای که نصب‌کننده نشان می‌دهد را Load unpacked کن و یک بار وارد شو. از آن به بعد هر نسخه‌ای که ادمین امضا کرده، اول صبح خودکار نصب می‌شود.</div></details>
       ${r.skills_path ? `<button class="btn block" style="margin-top:8px" data-x="dls" ${S.busy ? 'disabled' : ''}>دانلود اسکیل‌های Claude</button>` : ''}
       ${S.after ? `<div class="after"><b>دانلود شد؛ حالا یکی از این دو:</b>
         <ol><li>به Claude بده نصب کند: <button class="lnk" data-copy="${esc(INSTALL_PROMPT)}">کپی متن نصب برای Claude</button></li>
