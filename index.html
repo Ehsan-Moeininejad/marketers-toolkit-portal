@@ -284,6 +284,7 @@ footer{padding:28px 0 40px;color:var(--ink3);font-size:13px;background:var(--bg)
 
 <script type="module">
 import * as sb from './sb.js';
+import * as skillpub from './skillpub.js';
 {
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -406,8 +407,8 @@ $('#acct').addEventListener('click', async (e) => {
   if (x.dataset.x === 're') { await load(); if (S.me && S.me.status === 'pending') { S.ok = 'هنوز تأیید نشده؛ کمی بعد دوباره سر بزن.'; view(); } return; }
   if (x.dataset.x === 'dls') {
     S.busy = true; view();
-    try { location.href = await sb.signedUrl('releases', S.rel.skills_path, 900); S.ok = 'پکیج اسکیل دانلود شد. در Claude به Settings → Capabilities → Skills برو و Upload را بزن.'; }
-    catch (err) { S.err = 'دانلود نشد: ' + err.message; }
+    try { const p = await skillpub.buildPack(sb); skillpub.download(p.blob, p.name); S.ok = 'پکیج اسکیل (آخرین نسخه‌ی همه‌ی اسکیل‌ها) دانلود شد. در Claude به Settings → Capabilities → Skills برو و Upload را بزن.'; }
+    catch (err) { try { location.href = await sb.signedUrl('releases', S.rel.skills_path, 900); S.ok = 'پکیج پایه دانلود شد.'; } catch (e2) { S.err = 'دانلود نشد: ' + err.message; } }
     S.busy = false; return view();
   }
   if (x.dataset.x === 'dl') {
@@ -497,6 +498,7 @@ function adminView() {
   }
   if (A.tab === 'releases') {
     h += `<form class="pub" id="pubf"><div class="full"><label for="rf">فایل zip افزونه</label><input id="rf" type="file" accept=".zip,application/zip"></div>
+      <div class="full"><label for="rg">امضای نسخه (فایل .sig.json که روی مک تو ساخته شد)</label><input id="rg" type="file" accept=".json"><div class="meta">با امضا، آپدیت‌کننده‌ی خودکار نسخه را روی سیستم همه نصب می‌کند؛ بدون امضا فقط بنر دانلود دستی می‌آید.</div></div>
       <div class="full"><label for="rs">پکیج اسکیل Claude (اختیاری؛ فایل .skill)</label><input id="rs" type="file" accept=".skill,.zip"><div class="meta">اگر اسکیل‌ها را عوض کرده‌ای؛ اگر خالی بماند، پکیج نسخه‌ی قبل می‌ماند.</div></div>
       <div><label for="rv">شماره‌ی نسخه</label><input id="rv" class="ltr" value="${esc(A.version)}" placeholder="0.2.1"></div>
       <div class="full"><label for="rn">تغییرات (هر خط یکی)</label><textarea id="rn">${esc(A.notes)}</textarea></div>
@@ -542,7 +544,7 @@ $('#admin').addEventListener('click', async (e) => {
   const q = e.target.closest('[data-rq]');
   if (q) { try { await sb.update('requests', 'id=eq.' + q.dataset.id, { status: q.dataset.rq }); } catch (err) { A.err = err.message; } return adminLoad(); }
 });
-$('#admin').addEventListener('change', (e) => { if (e.target.id === 'rs') { A.skills = e.target.files[0] || null; return; } if (e.target.id === 'rf') { A.file = e.target.files[0] || null; const v = A.file && A.file.name.match(/(\d+\.\d+\.\d+)/); if (v && !A.version) { A.version = v[1]; $('#rv').value = v[1]; } } });
+$('#admin').addEventListener('change', (e) => { if (e.target.id === 'rs') { A.skills = e.target.files[0] || null; return; } if (e.target.id === 'rg') { A.sigf = e.target.files[0] || null; return; } if (e.target.id === 'rf') { A.file = e.target.files[0] || null; const v = A.file && A.file.name.match(/(\d+\.\d+\.\d+)/); if (v && !A.version) { A.version = v[1]; $('#rv').value = v[1]; } } });
 $('#admin').addEventListener('input', (e) => { if (e.target.id === 'rv') A.version = e.target.value; if (e.target.id === 'rn') A.notes = e.target.value; });
 $('#admin').addEventListener('submit', async (e) => {
   e.preventDefault(); A.err = '';
@@ -550,13 +552,22 @@ $('#admin').addEventListener('submit', async (e) => {
   const v = A.version.trim(); if (!/^\d+\.\d+\.\d+$/.test(v)) { A.err = 'شماره‌ی نسخه مثل 0.2.1 باشد.'; return adminView(); }
   S.busy = true; adminView();
   try {
+    let sha256 = null, sig = null;
+    if (A.sigf) {
+      const g = JSON.parse(await A.sigf.text());
+      const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', await A.file.arrayBuffer()))).map((b) => b.toString(16).padStart(2, '0')).join('');
+      if (g.version !== v) throw new Error('نسخه‌ی امضا (' + g.version + ') با ' + v + ' یکی نیست');
+      if (g.sha256 !== h) throw new Error('امضا مال این فایل zip نیست (هش فرق دارد)');
+      if (!/^[A-Za-z0-9+/=]{100,2000}$/.test(g.sig || '')) throw new Error('فایل امضا خراب است');
+      sha256 = h; sig = g.sig;
+    }
     const path = `marketers-toolkit-${v}.zip`;
     await sb.upload('releases', path, A.file);
     let skills_path = null, skills_size = null;
     if (A.skills) { skills_path = `marketers-toolkit-skills-${v}.skill`; await sb.upload('releases', skills_path, A.skills); skills_size = A.skills.size; }
     else { const prev = (A.rels || [])[0]; if (prev) { skills_path = prev.skills_path || null; skills_size = prev.skills_size || null; } }
-    await sb.insert('releases', { version: v, notes: A.notes.split('\n').map((x) => x.trim()).filter(Boolean), file_path: path, size_bytes: A.file.size, skills_path, skills_size, published_by: S.me.email });
-    A.file = null; A.skills = null; A.version = ''; A.notes = '';
+    await sb.insert('releases', { version: v, notes: A.notes.split('\n').map((x) => x.trim()).filter(Boolean), file_path: path, size_bytes: A.file.size, skills_path, skills_size, sha256, sig, published_by: S.me.email });
+    A.file = null; A.skills = null; A.sigf = null; A.version = ''; A.notes = '';
   } catch (err) { A.err = 'انتشار نشد: ' + err.message; }
   S.busy = false; await adminLoad(); load();
 });
