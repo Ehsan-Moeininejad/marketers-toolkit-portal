@@ -189,15 +189,15 @@ kbd{font:700 13px ui-monospace,Menlo,Consolas,monospace;padding:1px 7px;border:1
   <h2 style="margin-top:48px">نصب</h2>
   <p class="intro">یک بار، حدود ۵ دقیقه. لازم داری: کروم، حساب Claude و افزونه‌ی <b>Claude in Chrome</b>. فایل‌ها بعد از تأیید در کادر بالای صفحه است.</p>
   <div class="ways">
-    <div class="way"><span class="tag">ساده‌ترین</span><h3>بده Claude نصب کند</h3>
+    <div class="way"><span class="tag">ساده‌ترین</span><h3>نصب یا آپدیت با یک فایل</h3>
       <ol class="g">
-        <li><b>دانلود کن</b><span>«دانلود افزونه» را بزن؛ فایل در Downloads می‌نشیند. بازش نکن.</span></li>
-        <li><b>این متن را به Claude بده</b><div class="say long"><span>Marketer's Toolkit را برایم نصب کن: تازه‌ترین فایل marketers-toolkit-*.zip در پوشه‌ی Downloads است. بازش کن و پوشه‌ی MarketersToolkit را (همان که manifest.json مستقیم داخلش است) در Documents بگذار؛ اگر از قبل هست، جایگزینش کن. بعد کوتاه و قدم‌به‌قدم بگو در chrome://extensions چه بزنم: Developer mode، Load unpacked، انتخاب همین پوشه و سنجاق کردن. اگر به Downloads یا Documents دسترسی نداری، اول بگو چطور پوشه را در اختیارت بگذارم.</span><button data-copy="Marketer's Toolkit را برایم نصب کن: تازه‌ترین فایل marketers-toolkit-*.zip در پوشه‌ی Downloads است. بازش کن و پوشه‌ی MarketersToolkit را (همان که manifest.json مستقیم داخلش است) در Documents بگذار؛ اگر از قبل هست، جایگزینش کن. بعد کوتاه و قدم‌به‌قدم بگو در chrome://extensions چه بزنم: Developer mode، Load unpacked، انتخاب همین پوشه و سنجاق کردن. اگر به Downloads یا Documents دسترسی نداری، اول بگو چطور پوشه را در اختیارت بگذارم.">کپی</button></div><span>در اپ دسکتاپ Claude اگر پرسید، پوشه‌ی Downloads را با «Add folder» در اختیارش بگذار.</span></li>
-        <li><b>دو کلیک آخر با خودت</b><span>کروم اجازه نمی‌دهد کسی جز خودت «Developer mode» و «Load unpacked» را بزند؛ Claude دقیقاً می‌گوید کجا.</span></li>
+        <li><b>فایل را بگیر</b><span>در کادر بالای صفحه «نصب یا آپدیت با یک فایل» را بزن. فایل یک ساعت معتبر است.</span></li>
+        <li><b>بازش کن</b><span><b>ویندوز:</b> روی فایل دو بار کلیک کن؛ اگر کروم یا ویندوز هشدار داد: Keep، بعد More info ← Run anyway. <b>مک:</b> دستور خودش کپی شده؛ Terminal را باز کن، Cmd+V و Enter بزن.</span></li>
+        <li><b>تمام</b><span>اگر Toolkit را داری، همان پوشه آپدیت می‌شود و ورودت می‌ماند. اگر اولین بار است، نصب‌کننده پوشه‌ای را که باید یک بار در <span class="ltr">chrome://extensions</span> با «Load unpacked» انتخاب کنی نشان می‌دهد. از آن به بعد آپدیت‌ها خودکار است.</span></li>
       </ol></div>
     <div class="way"><span class="tag">خودت</span><h3>سه قدم دستی</h3>
       <ol class="g">
-        <li><b>باز کن</b><span>روی فایل دانلودشده دوبار کلیک کن؛ یک پوشه به اسم <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> ساخته می‌شود. آن را به Documents ببر.</span></li>
+        <li><b>باز کن</b><span>«دانلود فایل zip» را بزن و روی فایل دوبار کلیک کن؛ یک پوشه به اسم <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> ساخته می‌شود. آن را به Documents ببر.</span></li>
         <li><b>به کروم اضافه کن</b><span>این نشانی را در کروم باز کن:</span><div class="say"><span class="ltr">chrome://extensions</span><button data-copy="chrome://extensions">کپی</button></div><span>بالا سمت راست «Developer mode» را روشن کن، «Load unpacked» را بزن و پوشه‌ی <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> را انتخاب کن.</span></li>
         <li><b>سنجاق کن و وارد شو</b><span>از آیکون پازل کروم، Toolkit را سنجاق کن و با ایمیل و رمز همین پورتال وارد شو. حالا با <span class="ltr" style="font-weight:800;color:var(--ink)">⌘/Ctrl + Shift + K</span> روی هر صفحه بازش کن.</span></li>
       </ol></div>
@@ -285,6 +285,7 @@ footer{padding:28px 0 40px;color:var(--ink3);font-size:13px;background:var(--bg)
 <script type="module">
 import * as sb from './sb.js';
 import * as skillpub from './skillpub.js';
+import { saveInstaller } from './installer.js';
 {
 const $ = (s) => document.querySelector(s);
 const esc = (t) => String(t ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -379,16 +380,17 @@ function view() {
     ${msgs()}
     ${r ? `<div class="dl"><div class="vh"><b>نسخه‌ی ${fa(r.version)}</b><span class="who">${ago(r.created_at)}${r.size_bytes ? ' · ' + fa(Math.round(r.size_bytes / 1024)) + ' KB' : ''}</span></div>
         ${notes.length ? `<ul>${notes.slice(0, 2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul>${notes.length > 2 ? `<details><summary>همه‌ی تغییرات</summary><ul>${notes.slice(2).map((n) => `<li>${esc(n)}</li>`).join('')}</ul></details>` : ''}` : ''}</div>
-      <button class="btn pri block" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود افزونه</button>
-      <details style="margin-top:10px"><summary><b>آپدیت خودکار (یک بار نصب، بعد هر روز خودش آپدیت می‌شود)</b></summary>
-        <div class="meta" style="line-height:1.9;margin-top:6px"><b>ویندوز:</b> فایل zip را Extract All کن، در پوشه‌ی MarketersToolkit\\updater روی <b>install-windows.cmd</b> دو بار کلیک کن (اگر ویندوز هشدار داد: More info ← Run anyway) و پیامش را دنبال کن.<br>
-        <b>مک:</b> zip را باز کن و در Terminal بزن: <span class="ltr">bash ~/Downloads/MarketersToolkit/updater/install-mac.sh</span><br>
-        بعد در chrome://extensions تولکیت قبلی را Remove و پوشه‌ای که نصب‌کننده نشان می‌دهد را Load unpacked کن و یک بار وارد شو. از آن به بعد هر نسخه‌ای که ادمین امضا کرده، اول صبح خودکار نصب می‌شود.</div></details>
+      <button class="btn pri block" data-x="one" ${S.busy ? 'disabled' : ''}>نصب یا آپدیت با یک فایل</button>
+      <p class="next">${S.inst ? (S.inst.command
+        ? `دانلود شد و دستورش کپی شد. Terminal را باز کن، Cmd+V و Enter بزن:<br><span class="ltr">${esc(S.inst.command)}</span> <button class="lnk" data-copy="${esc(S.inst.command)}">کپی</button>`
+        : `فایل <span class="ltr">${esc(S.inst.name)}</span> دانلود شد؛ بازش کن. اگر کروم یا ویندوز هشدار داد: Keep، بعد More info ← Run anyway. پیام «نصب شد» که آمد، تمام است.`)
+        : 'فقط یک بار. پوشه‌ی فعلی Toolkit را خودش پیدا و آپدیت می‌کند و بعد از آن هر نسخه‌ی تازه (با امضای ادمین) خودکار نصب می‌شود.'}</p>
+      <button class="lnk" data-x="dl" ${S.busy ? 'disabled' : ''}>دانلود فایل zip (نصب دستی)</button>
       ${r.skills_path ? `<button class="btn block" style="margin-top:8px" data-x="dls" ${S.busy ? 'disabled' : ''}>دانلود اسکیل‌های Claude</button>` : ''}
       ${S.after ? `<div class="after"><b>دانلود شد؛ حالا یکی از این دو:</b>
         <ol><li>به Claude بده نصب کند: <button class="lnk" data-copy="${esc(INSTALL_PROMPT)}">کپی متن نصب برای Claude</button></li>
         <li>یا خودت: فایل را دوبار کلیک کن ← پوشه‌ی <span class="ltr" style="font-weight:800;color:var(--ink)">MarketersToolkit</span> را به Documents ببر ← در <span class="ltr" style="font-weight:800;color:var(--ink)">chrome://extensions</span> «Developer mode» را روشن کن ← «Load unpacked» ← همان پوشه.</li></ol>
-        <a href="#install" class="lnk">راهنمای تصویری نصب</a></div>` : `<p class="next">دانلود که شد، نصبش را به Claude بسپار یا سه قدم دستی را برو.</p>`}` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
+        <a href="#install" class="lnk">راهنمای تصویری نصب</a></div>` : ''}` : '<div class="msg warn">هنوز نسخه‌ای منتشر نشده.</div>'}
     <nav class="mini"><a href="#install">راهنمای نصب</a>${m.is_admin ? '<a href="#admin">پنل ادمین</a>' : ''}<button data-x="pw">تغییر رمز</button><button data-x="out">خروج</button></nav>`;
 }
 const msgs = () => (S.err ? `<div class="msg err">${esc(S.err)}</div>` : '') + (S.ok ? `<div class="msg ok">${esc(S.ok)}</div>` : '');
@@ -413,6 +415,11 @@ $('#acct').addEventListener('click', async (e) => {
     S.busy = true; view();
     try { const p = await skillpub.buildPack(sb); skillpub.download(p.blob, p.name); S.ok = 'پکیج اسکیل (آخرین نسخه‌ی همه‌ی اسکیل‌ها) دانلود شد. در Claude به Settings → Capabilities → Skills برو و Upload را بزن.'; }
     catch (err) { try { location.href = await sb.signedUrl('releases', S.rel.skills_path, 900); S.ok = 'پکیج پایه دانلود شد.'; } catch (e2) { S.err = 'دانلود نشد: ' + err.message; } }
+    S.busy = false; return view();
+  }
+  if (x.dataset.x === 'one') {
+    S.busy = true; view();
+    try { S.inst = await saveInstaller(sb); } catch (err) { S.err = 'نشد: ' + err.message; }
     S.busy = false; return view();
   }
   if (x.dataset.x === 'dl') {
