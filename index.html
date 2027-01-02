@@ -477,6 +477,9 @@ $('#acct').addEventListener('submit', async (e) => {
 // ---------- admin ----------
 const A = { tab: 'members', members: null, reqs: null, rels: null, filter: 'pending', file: null, version: '', notes: '' };
 const ago = (iso) => { if (!iso) return '—'; const d = (Date.now() - new Date(iso)) / 6e4; return d < 2 ? 'همین الان' : d < 60 ? fa(Math.round(d)) + ' دقیقه پیش' : d < 1440 ? fa(Math.round(d / 60)) + ' ساعت پیش' : fa(Math.round(d / 1440)) + ' روز پیش'; };
+const vcmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0 ? 1 : -1; } return 0; };
+const latestV = () => ((A.rels || [])[0] || {}).version || '';
+const vpill = (v) => { const L = latestV(); if (!v) return '<span class="pill soon" title="هنوز گزارشی نفرستاده">نامعلوم</span>'; const ok = L && vcmp(v, L) >= 0; return `<span class="pill ${ok ? 'on' : 'beta'}" title="${ok ? 'آخرین نسخه' : 'نسخه‌ی قدیمی'}">${fa(v)}${ok ? ' ✓' : ''}</span>`; };
 const ST = { pending: 'در انتظار', approved: 'تأییدشده', revoked: 'قطع‌شده' };
 const RQ = { open: 'ثبت شده', planned: 'در برنامه', assigned: 'پیش توسعه‌دهنده', review: 'آماده‌ی تأیید', done: 'انجام شد', declined: 'رد شد' };
 async function adminLoad() {
@@ -494,18 +497,30 @@ function adminView() {
   const pend = (A.members || []).filter((m) => m.status === 'pending').length;
   const openR = (A.reqs || []).filter((r) => (r.status === 'open' || r.status === 'review')).length;
   const t = (id, l, n) => `<button data-at="${id}" aria-pressed="${A.tab === id}">${l}${n ? `<span class="cnt">${fa(n)}</span>` : ''}</button>`;
-  $('#admtabs').innerHTML = t('members', 'اعضا', pend) + t('releases', 'انتشار نسخه') + t('requests', 'درخواست‌ها', openR);
+  $('#admtabs').innerHTML = t('members', 'اعضا', pend) + t('versions', 'نسخه‌ی اعضا', (A.members || []).filter((m) => m.status === 'approved' && latestV() && (!m.version || vcmp(m.version, latestV()) < 0)).length) + t('releases', 'انتشار نسخه') + t('requests', 'درخواست‌ها', openR);
   let h = A.err ? `<div class="msg err">${esc(A.err)}</div>` : '';
   if (A.tab === 'members') {
     const f = (id, l) => `<button data-af="${id}" aria-pressed="${A.filter === id}">${l}</button>`;
     h += `<div class="adm-tabs">${f('pending', 'در انتظار')}${f('approved', 'تأییدشده')}${f('revoked', 'قطع‌شده')}${f('dev', 'توسعه‌دهنده‌ها')}${f('all', 'همه')}</div>`;
     const list = (A.members || []).filter((m) => A.filter === 'all' || (A.filter === 'dev' ? (m.dev_skills || []).length > 0 : m.status === A.filter));
     h += list.length ? list.map((m) => `<div class="mrow"><div class="who2"><b>${esc(m.name || '—')}</b> <span class="pill ${m.status === 'approved' ? 'on' : m.status === 'pending' ? 'beta' : 'soon'}">${ST[m.status]}</span>${m.is_admin ? ' <span class="pill on">ادمین</span>' : ''}
-        <div class="meta"><span class="ltr">${esc(m.email)}</span> · ${esc([m.title, m.team].filter(Boolean).join(' · '))} · ثبت‌نام ${ago(m.created_at)} · آخرین استفاده ${ago(m.last_seen)}${m.version ? ' · نسخه‌ی ' + fa(m.version) : ''}</div></div>
+        <div class="meta"><span class="ltr">${esc(m.email)}</span> · ${esc([m.title, m.team].filter(Boolean).join(' · '))} · ثبت‌نام ${ago(m.created_at)} · آخرین استفاده ${ago(m.last_seen)}${m.status === 'approved' ? ' · نسخه ' + vpill(m.version) : ''}</div></div>
       <div class="acts">${m.status !== 'approved' ? `<button class="btn pri" data-mo="approve" data-id="${m.id}">تأیید</button>` : ''}
         ${m.status !== 'revoked' && m.id !== S.me.id ? `<button class="btn" data-mo="revoke" data-id="${m.id}">${m.status === 'pending' ? 'رد' : 'قطع دسترسی'}</button>` : ''}
         ${m.status === 'approved' && m.id !== S.me.id ? `<button class="btn" data-mo="${m.is_admin ? 'unadmin' : 'admin'}" data-id="${m.id}">${m.is_admin ? 'برداشتن ادمین' : 'ادمین کن'}</button>` : ''}</div>
       ${m.status === 'approved' ? `<details style="width:100%" ${A.devOpen === m.id || A.filter === 'dev' ? 'open' : ''}><summary class="meta">توسعه‌دهنده‌ی اسکیل${(m.dev_skills || []).length ? ': ' + esc(m.dev_skills.map(skN).join('، ')) : ' (هیچ)'}</summary><div class="meta">هر چندتا اسکیل که می‌خواهی تیک بزن، بعد «ذخیره».</div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px 14px;margin:8px 0">${DEVSK.map(([v, l]) => `<label style="display:flex;gap:6px;align-items:center;cursor:pointer"><input type="checkbox" data-dvck="${m.id}" value="${v}" ${(m.dev_skills || []).includes(v) ? 'checked' : ''}> ${l}</label>`).join('')}</div><div class="acts"><button class="btn pri" data-dvsave="${m.id}">ذخیره</button></div><div class="meta">نسخه‌ی جدید همان اسکیل‌ها را مستقیم می‌فرستد و پیشنهاد دیگران را می‌توانی به او ارجاع بدهی؛ اعمال و انتشار با تأیید توست.</div></details>` : ''}</div>`).join('') : '<p class="intro">کسی در این فهرست نیست.</p>';
+  }
+  if (A.tab === 'versions') {
+    const L = latestV(); const ap = (A.members || []).filter((m) => m.status === 'approved');
+    const ok = ap.filter((m) => m.version && L && vcmp(m.version, L) >= 0), old = ap.filter((m) => m.version && !(L && vcmp(m.version, L) >= 0)), none = ap.filter((m) => !m.version);
+    const by = {}; ap.forEach((m) => { const k = m.version || ''; by[k] = (by[k] || 0) + 1; });
+    const keys = Object.keys(by).sort((a, b) => (!a) - (!b) || vcmp(b, a));
+    h += `<p class="intro">آخرین نسخه‌ی منتشرشده: <b>${L ? fa(L) : '—'}</b> · از ${fa(ap.length)} عضو تأییدشده: <b>${fa(ok.length)}</b> روی آخرین نسخه، <b>${fa(old.length)}</b> قدیمی، <b>${fa(none.length)}</b> نامعلوم.</p>
+      <div class="acts" style="margin:6px 0 12px">${keys.map((k) => `<span class="pill ${!k ? 'soon' : L && vcmp(k, L) >= 0 ? 'on' : 'beta'}">${k ? fa(k) : 'نامعلوم'}: ${fa(by[k])} نفر</span>`).join(' ')}</div>
+      <div class="meta" style="margin-bottom:10px">نسخه هر بار که عضو پنل تولکیت را باز می‌کند ثبت می‌شود؛ «آخرین گزارش» می‌گوید این عدد مال کی است. «نامعلوم» یعنی از وقتی ثبت‌نام کرده پنل را باز نکرده.</div>`;
+    const rows = [...old, ...none, ...ok].map((m) => `<div class="mrow"><div class="who2"><b>${esc(m.name || '—')}</b> ${vpill(m.version)}
+        <div class="meta"><span class="ltr">${esc(m.email)}</span>${m.team ? ' · ' + esc(m.team) : ''} · آخرین گزارش ${ago(m.last_seen)}</div></div></div>`);
+    h += rows.join('') || '<p class="intro">عضو تأییدشده‌ای نیست.</p>';
   }
   if (A.tab === 'releases') {
     h += `<form class="pub" id="pubf"><div class="full"><label for="rf">فایل zip افزونه</label><input id="rf" type="file" accept=".zip,application/zip"></div>
